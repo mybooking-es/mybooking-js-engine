@@ -6,6 +6,8 @@
 - Login: credentials in the request body, not in the URL (mybooking E63)
 
 ### Added
+- Selector and wizard: the return days request sends `pickup_place` and `date_from`, so the server leaves
+  out the days below the pickup place minimum days (mybooking E07-F26). Older servers ignore them.
 - Login: second factor step. When the server answers 202 the code form is shown (email code or
   authenticator app), with "send a new code" and "back"; the `login` event is only fired with the final
   result. Optional template `script_login_second_factor`.
