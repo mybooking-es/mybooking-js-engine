@@ -30,6 +30,11 @@ define('selector_wizard_select_date', ['jquery', 'YSDMemoryDataSource', 'YSDRemo
 
       // Action
       action: null, // deliveries / collections / any
+
+      // Pickup place and pickup date (YYYY-MM-DD) for the return days: the server
+      // leaves out the days below the pickup place minimum
+      pickupPlace: null,
+      dateFrom: null,
       
       addListener: function(type, listener) { /* addListener */
         this.events.addEventListener(type, listener);  
@@ -63,6 +68,10 @@ define('selector_wizard_select_date', ['jquery', 'YSDMemoryDataSource', 'YSDRemo
         }
         if (this.action && this.action != '') {
           url += '&action='+this.action;
+        }
+        if (this.pickupPlace && this.pickupPlace != '' && this.dateFrom) {
+          url += '&pickup_place='+ commonSettings.data.encodeData(this.pickupPlace);
+          url += '&date_from='+this.dateFrom;
         }
         if (this.requestLanguage != null) {
           url+='&lang='+this.requestLanguage;

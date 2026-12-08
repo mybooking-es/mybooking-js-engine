@@ -293,6 +293,15 @@ define('SelectorRent', ['jquery', 'YSDMemoryDataSource', 'YSDRemoteDataSource','
       if (this.configuration.pickupReturnPlace && $(this.return_place_selector).val() != '') {
         url += '&place='+$(this.return_place_selector).val();
       }        
+      // Pickup place minimum days: the server leaves out the return days below it
+      // (the place above is the return place, the minimum belongs to the pickup place)
+      if (this.configuration.pickupReturnPlace &&
+          $(this.pickup_place_selector).val() &&
+          $(this.pickup_place_selector).val() != 'other' &&
+          $(this.date_from_selector).datepicker('getDate') !== null) {
+        url += '&pickup_place='+commonSettings.data.encodeData($(this.pickup_place_selector).val());
+        url += '&date_from='+moment($(this.date_from_selector).datepicker('getDate')).format('YYYY-MM-DD');
+      }
       if (this.selectorView.applyRentalLocationSelector() && $(this.rental_location_code_selector).val() != '') {
         url += '&rental_location_code='+$(this.rental_location_code_selector).val();
       } else if (this.selectorView.usedFixedRentalLocation() && this.selectorView.fixedRentalLocationValue() != '') {

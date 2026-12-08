@@ -445,6 +445,8 @@ define('selector_wizard', ['jquery', 'YSDMemoryDataSource', 'YSDRemoteDataSource
       selectorWizardSelectDate.model.minDate = selectorWizardModel.minDateFrom.format(selectorWizardModel.configuration.dateFormat);
       selectorWizardSelectDate.model.maxDate = selectorWizardModel.maxDateFrom.format(selectorWizardModel.configuration.dateFormat);
       selectorWizardSelectDate.model.action = 'deliveries';
+      selectorWizardSelectDate.model.pickupPlace = null;
+      selectorWizardSelectDate.model.dateFrom = null;
   		selectorWizardSelectDate.view.init();
 
 
@@ -523,7 +525,11 @@ define('selector_wizard', ['jquery', 'YSDMemoryDataSource', 'YSDRemoteDataSource
       selectorWizardSelectDate.model.minDate = selectorWizardModel.minDateTo.format(selectorWizardModel.configuration.dateFormat);
       selectorWizardSelectDate.model.maxDate = selectorWizardModel.maxDateTo.format(selectorWizardModel.configuration.dateFormat);      
       selectorWizardSelectDate.model.place = selectorWizardModel.selectionData.returnPlace; 
-      selectorWizardSelectDate.model.action = 'collections';        
+      selectorWizardSelectDate.model.action = 'collections';
+      // Pickup place minimum days (server side)
+      selectorWizardSelectDate.model.pickupPlace = selectorWizardModel.selectionData.pickupPlace;
+      selectorWizardSelectDate.model.dateFrom = moment(selectorWizardModel.selectionData.dateFrom,
+                                                       selectorWizardModel.configuration.dateFormat).format('YYYY-MM-DD');        
       selectorWizardSelectDate.view.init();
 
 
