@@ -16,7 +16,7 @@ Funcionalidades:
 
 ## Version de Node
 
-Probar con la versión a partir de 15.10.1
+Usar Node 15.10.0 (definida en `.nvmrc`, ejecutar `nvm use`)
 
 ## Instalar
 
