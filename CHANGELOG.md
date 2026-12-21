@@ -1,11 +1,19 @@
 # Changelog
 
-## [Unreleased]
+## [2.6.8] - unreleased
 
 ### Changed
 - Login: credentials in the request body, not in the URL (mybooking E63)
 
 ### Added
+- My reservation reads the customer journey (`GET /api/booking/frontend/booking/:id/journey`, api key in the
+  `X-Api-Key` header) and passes `journey` and `journeySteps` to the steps, summary, documents and signature
+  templates, so they can show the real status (documents in review or rejected, signature locked). It is
+  refreshed when the customer comes back to the tab. Older servers (no journey): `journey` is null and the page
+  works as before (mybooking E73-F02).
+- My reservation: the buttons of the steps that can be done (`.mb--journey-action` with `data-step`) open their
+  step, and `?step=` (data, documents, signature, payment, deposit) opens that step
+  when the page loads if the journey gives it an action (mybooking E73-F04).
 - Selector and wizard: the return days request sends `pickup_place` and `date_from`, so the server leaves
   out the days below the pickup place minimum days (mybooking E07-F26). Older servers ignore them.
 - Login: second factor step. When the server answers 202 the code form is shown (email code or

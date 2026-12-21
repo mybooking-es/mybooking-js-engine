@@ -9,12 +9,15 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
          './deposit/depositComponent',
          './documents/documentsComponent',
          './signature/signatureComponent',
+         './journey/journeyService',
+         './journey/embeddedPageComponent',
          'jquery.i18next',   
          'jquery.validate', 'jquery.ui', 'jquery.form'],
     function($, RemoteDataSource, MemoryDataSource, SelectSelector, select2,
              commonServices, commonSettings, commonTranslations, commonLoader, commonUI,
              rentEngineMediator, i18next, tmpl, DateControl, 
-             passengersComponent,  paymentComponent, depositComponent, documentsComponent, signatureComponent
+             passengersComponent,  paymentComponent, depositComponent, documentsComponent, signatureComponent,
+             journeyService, embeddedPageComponent
           ) {
 
   const model = { // THE MODEL
@@ -30,6 +33,10 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
     sales_process: null,
     /* Deposit process */
     deposit_process: null,
+    /* Customer journey (mybooking E73): null with older servers */
+    journey: null,
+    journeySteps: {},
+    journeyExpanded: false,
     /* Form */
     nationalities: null,
     documentTypes: null,
@@ -67,6 +74,8 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
     extractVariables: function() { // Load variables from the request
       const url_vars = this.getUrlVars();
       this.bookingFreeAccessId = decodeURIComponent(url_vars['id']);
+      // The step to open when the page loads (mybooking E73-F04: the links of the notifications, ?step=payment)
+      this.requestedStep = url_vars['step'] ? decodeURIComponent(url_vars['step']) : null;
     },
 
     // ----------------- Reservation ------------------------------
@@ -124,7 +133,10 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
                  model.sales_process = data.sales_process;
                  model.deposit_process = data.deposit_process;
 
-                 view.updateBooking();
+                 // The journey before painting (the steps take their status from it)
+                 model.loadJourney(function() {
+                   view.updateBooking();
+                 });
                },
                error: function(data, textStatus, jqXHR) {
                  commonLoader.hide(); 
@@ -135,6 +147,36 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
                  $('#sidebar').show();
                }
           });
+    },
+
+    /**
+    * Load the customer journey (mybooking E73-F02). Older servers do not have it: the page stays as it was.
+    */
+    loadJourney: function(callback) {
+      journeyService.load(this.bookingFreeAccessId, this.requestLanguage)
+        .done(function(data) {
+          model.journey = data;
+          model.journeySteps = journeyService.stepsByCode(data);
+        })
+        .fail(function() {
+          model.journey = null;
+          model.journeySteps = {};
+        })
+        .always(function() {
+          callback();
+        });
+    },
+
+    /**
+    * Refresh the journey when the customer comes back (after uploading the documents or signing in another tab)
+    */
+    refreshJourney: function() {
+      journeyService.load(this.bookingFreeAccessId, this.requestLanguage)
+        .done(function(data) {
+          model.journey = data;
+          model.journeySteps = journeyService.stepsByCode(data);
+          view.updateJourney();
+        });
     },
 
     /**
@@ -223,7 +265,10 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
                   model.booking = data.booking;
                   // Refresh original values
                   model.storeOriginalDriverCustomer(model.booking);              
-                  view.updateBooking();
+                  // The data may close the data step: the journey again before painting
+                  model.loadJourney(function() {
+                    view.updateBooking();
+                  });
                 }
 
                 alert(i18next.t('myReservation.updateReservation.success'));
@@ -638,6 +683,12 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
       model.extractVariables();
       // Load booking
       model.loadBooking();
+      // Back from the documents or signature tab: refresh the journey (only if the server has it)
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible' && model.journey) {
+          model.refreshJourney();
+        }
+      });
     },
 
     // ----------------- Reservation ------------------------------
@@ -658,6 +709,19 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
 
       // Setup events
       this.setupEvents();
+
+      // The data that is missing, marked in the form (journey)
+      this.markMissingFields();
+
+      // The step of the link (?step=), only the first time and if the journey says it can be done (it gives its
+      // action). If not, once it can no longer be changed online, what is left (the payment) is opened directly
+      const requestedStep = model.requestedStep && model.journeySteps[model.requestedStep];
+      model.requestedStep = null;
+      if (requestedStep && requestedStep.action) {
+        this.openStep(requestedStep.code);
+      } else if (model.journey && model.journey.editable === false && model.journey.current_action) {
+        this.openStep(model.journey.current_action.step, false);
+      }
 
       // Make sure the first step is active (old reservations)
       if ($('#contract_signature_container').length > 0 && model.booking.contract_signed) {
@@ -685,19 +749,6 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
       // Autorization to complete the reservation
       const showReservationForm = model.booking.manager_complete_authorized;
 
-      // Include reservation steps (only if the reservation form is shown)
-      if (showReservationForm) {
-        if (document.getElementById('script_reservation_steps')) {
-          const reservationSteps = tmpl('script_reservation_steps')(
-            {
-              booking: model.booking,
-              sales_process: model.sales_process,
-              deposit_process: model.deposit_process,
-            });
-          $('#mybooking_reservation_steps').html(reservationSteps);
-        }
-      }
-
       // Include reservation summary
       if (document.getElementById('script_reservation_summary')) {
         const reservationDetail = tmpl('script_reservation_summary')(
@@ -707,8 +758,16 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
               deposit_process: model.deposit_process,
               configuration: model.configuration,
               showReservationForm,
+              journey: model.journey,
+              journeySteps: model.journeySteps,
             });
         $('#reservation_detail').html(reservationDetail);
+      }
+
+      // Include reservation steps (only if the reservation form is shown), after the summary: with the
+      // journey they go inside its left column
+      if (showReservationForm) {
+        this.renderReservationSteps();
       }
 
       // Include summary table (if multiple items)
@@ -721,8 +780,12 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
         $('#mybooking_summary_product_detail_table').html(reservationTableDetail);
       }
 
-      // Include reservation form
-      if (showReservationForm) {
+      // Include reservation form. Not when the journey says the booking can no longer be changed online
+      // (mybooking E73: the pickup date has passed)
+      const journeyNotEditable = !!(model.journey && model.journey.editable === false);
+      // A class, not show(): which step container is seen is decided by mb--active (the plugin CSS)
+      $('#reservation_customer_container').toggleClass('mb--journey-closed', journeyNotEditable);
+      if (showReservationForm && !journeyNotEditable) {
         // The reservation form fields are defined in a micro-template
         const locale = model.requestLanguage;
         const localeReservationFormScript = 'script_reservation_form_' + locale;
@@ -739,6 +802,7 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
           const reservationForm = tmpl('script_reservation_form')(
               {booking: model.booking,
                 required_fields: model.required_fields,
+                journey: model.journey,
                 configuration: model.configuration});
           $('#reservation_form_container').html(reservationForm);
           $('#reservation_form_container').show();
@@ -811,27 +875,167 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
 
       // Include documents upload and contract signature
       if (showReservationForm) {
-        if (document.getElementById('script_documents_upload')) {
-          const documentsUpload = tmpl('script_documents_upload')(
-              {booking: model.booking,
-                configuration: model.configuration});
-          $('#documents_upload_container').html(documentsUpload);
-        }
-
-        // Include signature view
-        if (document.getElementById('script_contract_signature')) {
-          const contractSignature = tmpl('script_contract_signature')(
-              {booking: model.booking,
-                configuration: model.configuration});
-          $('#contract_signature_container').html(contractSignature);
-        }
-        // Initialize documents component
-        documentsComponent.view.init(model.booking);
-
-        // Initialize signature component
-        signatureComponent.view.init(model.booking);
+        this.renderDocumentsAndSignature();
       }
 
+    },
+
+    /**
+    * Reservation steps (their status comes from the journey when the server has it)
+    */
+    renderReservationSteps: function() {
+      if (document.getElementById('script_reservation_steps')) {
+        const reservationSteps = tmpl('script_reservation_steps')(
+          {
+            booking: model.booking,
+            sales_process: model.sales_process,
+            deposit_process: model.deposit_process,
+            configuration: model.configuration,
+            journey: model.journey,
+            journeySteps: model.journeySteps,
+            journeyExpanded: model.journeyExpanded,
+          });
+        // With the journey, in the left column of the summary (newer templates); if not, above everything
+        const journeyContainer = $('#mybooking_reservation_journey');
+        if (journeyContainer.length > 0) {
+          journeyContainer.html(reservationSteps);
+        } else {
+          $('#mybooking_reservation_steps').html(reservationSteps);
+        }
+      }
+    },
+
+    /**
+    * Documents upload and contract signature
+    */
+    renderDocumentsAndSignature: function() {
+      // With the journey, a closed step (no longer online) has no panel
+      const documentsClosed = this.journeyStepClosed('documents');
+      const signatureClosed = this.journeyStepClosed('signature');
+      $('#documents_upload_container').toggleClass('mb--journey-closed', documentsClosed);
+      $('#contract_signature_container').toggleClass('mb--journey-closed', signatureClosed);
+      if (documentsClosed) {
+        $('#documents_upload_container').empty();
+      }
+      if (signatureClosed) {
+        $('#contract_signature_container').empty();
+      }
+
+      if (!documentsClosed && document.getElementById('script_documents_upload')) {
+        const documentsUpload = tmpl('script_documents_upload')(
+            {booking: model.booking,
+              configuration: model.configuration,
+              journey: model.journey,
+              journeySteps: model.journeySteps});
+        $('#documents_upload_container').html(documentsUpload);
+      }
+
+      // Include signature view
+      if (!signatureClosed && document.getElementById('script_contract_signature')) {
+        const contractSignature = tmpl('script_contract_signature')(
+            {booking: model.booking,
+              configuration: model.configuration,
+              journey: model.journey,
+              journeySteps: model.journeySteps});
+        $('#contract_signature_container').html(contractSignature);
+      }
+      // Initialize documents component
+      documentsComponent.view.init(model.booking);
+
+      // Initialize signature component
+      signatureComponent.view.init(model.booking);
+
+      // With the journey, the documents and signature pages inside their panels (mybooking E73)
+      embeddedPageComponent.mount($('#documents_upload_container, #contract_signature_container'), {
+        onStepCompleted: function() {
+          // The booking too (the contract signed, the documents received) and the journey
+          model.loadBooking();
+        },
+        onOpenStep: function(step) {
+          view.openStep(step);
+        },
+      });
+    },
+
+    /**
+    * The journey closed the step: it can no longer be done online. Once the booking can no longer be changed,
+    * the journey only gives what still matters (the signed contract): a step it does not give is closed too
+    */
+    journeyStepClosed: function(step) {
+      const journeyStep = model.journeySteps && model.journeySteps[step];
+      if (model.journey && model.journey.editable === false && !journeyStep) {
+        return true;
+      }
+      return !!(journeyStep && journeyStep.status === 'closed');
+    },
+
+    /**
+    * Show the container of a step (asked from an embedded page: go to my data, upload the documents)
+    */
+    openStep: function(step, scroll) {
+      const containers = {
+        data: '#reservation_customer_container',
+        documents: '#documents_upload_container',
+        signature: '#contract_signature_container',
+        payment: '#payment_view',
+        deposit: '#deposit_view',
+      };
+      const container = $(containers[step]);
+      if (container.length === 0) {
+        return;
+      }
+      $('.mb--steps-container-wrapper .mb--step-container').hide();
+      container.show();
+      if (scroll !== false) {
+        container[0].scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    },
+
+    /**
+    * Mark the form fields of the data that is missing (mybooking E73-F02). The journey gives, for each one, the
+    * names of its field in order of preference; dates are three selects (_day, _month, _year).
+    */
+    markMissingFields: function() {
+      $('.mb-form-group--missing, .mb-form-group--tracked').removeClass('mb-form-group--missing mb-form-group--tracked');
+      const dataStep = model.journeySteps && model.journeySteps.data;
+      if (!dataStep || !dataStep.missing_fields) {
+        return;
+      }
+      dataStep.missing_fields.forEach(function(missingField) {
+        // The names in order of preference: the first one in the page (it depends on the template)
+        const form = $('.mb--steps-container-wrapper');
+        const names = missingField.fields || [];
+        for (let index = 0; index < names.length; index++) {
+          const fields = form.find('[name="' + names[index] + '"], [name="' + names[index] + '_day"]');
+          if (fields.length > 0) {
+            fields.closest('.mb-form-group').addClass('mb-form-group--missing mb-form-group--tracked');
+            break;
+          }
+        }
+      });
+      // Marked while one of its visible fields is empty (a date is three selects): filled in, it is no
+      // longer marked; emptied again, marked again
+      $(document).off('change.mbMissing input.mbMissing')
+        .on('change.mbMissing input.mbMissing', '.mb-form-group--tracked :input', function() {
+          const group = $(this).closest('.mb-form-group');
+          const empty = group.find('input:visible, select:visible, textarea:visible').filter(function() {
+            return !$(this).val();
+          });
+          group.toggleClass('mb-form-group--missing', empty.length > 0);
+        });
+    },
+
+    /**
+    * Repaint what depends on the journey (after refreshing it)
+    */
+    updateJourney: function() {
+      if (!model.booking.manager_complete_authorized) {
+        return;
+      }
+      this.renderReservationSteps();
+      this.setupStepsEvents();
+      this.renderDocumentsAndSignature();
+      this.markMissingFields();
     },
 
     // ----------------- Form ------------------------------
@@ -1931,10 +2135,22 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
     },
 
     /**
-    * Setup events
-    */ 
-    setupEvents: function() {
-      // Steps events
+    * Steps events (the steps are repainted when the journey is refreshed)
+    */
+    setupStepsEvents: function() {
+      // Journey: see all the phases or only the current one
+      $(document).off('click.mbJourney').on('click.mbJourney', '.mb--journey-toggle', function(event) {
+        event.preventDefault();
+        model.journeyExpanded = !model.journeyExpanded;
+        $('.mb--journey').toggleClass('mb--journey-expanded', model.journeyExpanded);
+      });
+      // Journey: the button of what to do now and the other things that can be done open their step
+      $(document).off('click.mbJourneyAction').on('click.mbJourneyAction', '.mb--journey-action', function(event) {
+        event.preventDefault();
+        view.openStep($(this).attr('data-step'));
+      });
+
+      $('.mb--steps-wrapper').off('click', '.mb--step a');
       $('.mb--steps-wrapper').on('click', '.mb--step a', function(event) {
         event.preventDefault();
         // If the step is disabled, do nothing
@@ -1949,6 +2165,14 @@ require(['jquery', 'YSDRemoteDataSource','YSDMemoryDataSource','YSDSelectSelecto
         const id = $(this).attr('href');
         $(id).show();
       });
+    },
+
+    /**
+    * Setup events
+    */ 
+    setupEvents: function() {
+      // Steps events
+      this.setupStepsEvents();
 
       // ----------------- Form ------------------------------
       

@@ -176,6 +176,8 @@ $(document).ready(function () {
         require('./rent/deposit/depositComponent.js');
         require('./rent/documents/documentsComponent.js');
         require('./rent/signature/signatureComponent.js');
+        require('./rent/journey/journeyService.js');
+        require('./rent/journey/embeddedPageComponent.js');
         require('./rent/reservation.js');
     }
 });
