@@ -459,15 +459,23 @@ require(['jquery',
       sessionStorage.setItem('booking_free_access_id', value);
     },
 
+    getReservationFormData: function() {
+      var reservation = $('form[name=reservation_form]').formParams(false);
+      if (reservation.create_customer_account !== 'true') {
+        delete reservation.account_password;
+      }
+      return reservation;
+    },
+
     /**
      * Checkout => Create a reservation
-     */  
+     */
     sendBookingRequest: function() { 
 
       var paymentAmountOverride = null;
 
       // Prepare the request data
-      var reservation = $('form[name=reservation_form]').formParams(false);
+      var reservation = this.getReservationFormData();
       if (typeof reservation.complete_action != 'undefined') {
         if (reservation.complete_action != 'pay_now') {
           reservation.payment = 'none';
@@ -682,7 +690,7 @@ require(['jquery',
       sendReservationButtonClick: function() {
 
           // Form data
-          const reservationForm = $('form[name=reservation_form]').formParams(false);
+          const reservationForm = model.getReservationFormData();
 
           rentEngineMediator.onCheckout( model.coverages, 
                                          model.extras,
@@ -915,20 +923,27 @@ require(['jquery',
      */ 
     setupSignupForm: function() {
 
-      var self = this;
       if (document.getElementById('script_create_account')) {
         // Signup form
         var htmlSignup = tmpl('script_create_account');
         $('#payment_detail').before(htmlSignup);
         // Setup create account components
-        $('input[name=create_customer_account]').on('change', function(){
-          if ($(this).val() === 'true') {
-            $('.mybooking_rent_create_account_fields_container').show();
+          var $signupOptions = $('form[name=reservation_form] input[name=create_customer_account]');
+          var $signupFields = $('form[name=reservation_form] .mybooking_rent_create_account_fields_container');
+          var $password = $signupFields.find('input[name=account_password]');
+          $password.attr('autocomplete', 'new-password');
+
+          function updateSignupFields() {
+            var createAccount = $signupOptions.filter(':checked').val() === 'true';
+            $signupFields.toggle(createAccount);
+            $password.prop('disabled', !createAccount);
+            if (!createAccount) {
+              $password.val('');
           }
-          else {
-            $('.mybooking_rent_create_account_fields_container').hide();
           }
-        });      
+
+          $signupOptions.on('change', updateSignupFields);
+          updateSignupFields();
       }
 
     },
