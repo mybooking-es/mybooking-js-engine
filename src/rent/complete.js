@@ -1,25 +1,26 @@
-require(['jquery', 
+require(['jquery',
          'commonServices', 'commonSettings', 'commonTranslations', 'commonLoader', 'commonUI',
-         'i18next','ysdtemplate','YSDDateControl', 
-         './selector/modify_reservation_selector', './selector-wizard/selector_wizard', 'select2', 
+         'commonIdentityControls', 'commonContactControls', 'commonFormValidation', 'commonAddressControls',
+         'i18next','ysdtemplate','commonDateControls',
+         './selector/modify_reservation_selector', './selector-wizard/selector_wizard', 'select2',
          'YSDMemoryDataSource','YSDSelectSelector', './mediator/rentEngineMediator', '../profile/Login',
          '../profile/PasswordForgottenComponent', 'moment',
          'jquery.i18next', 'jquery.formparams', 'jquery.form',
 	       'jquery.validate', 'jquery.ui', 'jquery.ui.datepicker-es',
          'jquery.ui.datepicker-en', 'jquery.ui.datepicker-ca', 'jquery.ui.datepicker-it',
 	       'jquery.ui.datepicker.validation'],
-	     function($, 
+	     function($,
                 commonServices, commonSettings, commonTranslations, commonLoader, commonUI,
-                i18next, tmpl, DateControl, selector, selectorWizard, select2,
+                commonIdentityControls, commonContactControls, commonFormValidation, commonAddressControls,
+                i18next, tmpl, commonDateControls, selector, selectorWizard, select2,
                 MemoryDataSource, SelectSelector, rentEngineMediator, Login, PasswordForgottenComponent, moment) {
 
   var model = { // THE MODEL
     reservationFormSubmitted: false,
     //
     requestLanguage: null,
-    configuration: null,     
-    customerClassifiers: null,
-    // The shopping cart    
+    configuration: null,
+    // The shopping cart
     shopping_cart: null,
     extras: null,         // Extras
     coverages: null,      // The coverages
@@ -61,48 +62,6 @@ require(['jquery',
     },      
 */
     // OPTIMIZATION 2024-01-27 END
-
-    // ------------ Load customer classifiers -----------------
-
-    /**
-     * Load customer classifiers
-     */ 
-    loadCustomerClassifier: function() { 
-
-      console.log('loadCustomerClassifier');
-      var self = this;
-      var url = commonServices.URL_PREFIX + '/api/booking/frontend/customer-classifier';
-      var urlParams = []
-      if (commonServices.apiKey && commonServices.apiKey != '') {
-        urlParams.push('api_key='+commonServices.apiKey);
-      }  
-      if (model.requestLanguage != null) {
-        urlParams.push('lang='+model.requestLanguage);
-      }
-      if (urlParams.length > 0) {
-        url += '?';
-        url += urlParams.join('&');
-      }
-      var self = this;
-      // Request
-      $.ajax({
-        type: 'GET',
-        url: url,
-        dataType: 'json',
-        success: function(data, textStatus, jqXHR) {
-          self.customerClassifiers = data;
-          for (var idx=0;idx<self.customerClassifiers.length;idx++){
-            self.customerClassifiers[idx]['text'] = self.customerClassifiers[idx]['description'] = self.customerClassifiers[idx]['name'];
-          } 
-
-          view.updateCustomerClassifiers();
-        },
-        error: function(data, textStatus, jqXHR) {
-          alert(i18next.t('common.error'));
-        }
-      });      
-    },
-
 
     // ------------ Extras information detail ------------------------
 
@@ -226,15 +185,15 @@ require(['jquery',
                  
                  view.updateShoppingCart();
 
-                 // Airport and hotel form required  conditional rules
-                 // In the html it must exist a id="airport-form-section" and a atribute data-airport-required="true"
-                 // in this case it will only be required when the pick-up site is the airport
+                 // Airport and hotel form required conditional rules.
+                 // Legacy overrides keep #airport-form-section. P4R uses a
+                 // non-visual field marker so configurable requiredness does not
+                 // need a new wrapper/DOM structure.
                  var airportSection = $('#airport-form-section');
-                 if (airportSection.length > 0 )  {
-                  if (data.shopping_cart.pickup_place_type === 'airport' && airportSection.attr('data-airport-required') === 'true') {
-                    model.isAirportDataRequired = true;
-                  }
-                 }
+                 var legacyAirportRequired = airportSection.length > 0 && airportSection.attr('data-airport-required') === 'true';
+                 var configurableAirportRequired = $('[data-mb-runtime-required="airport"][required]').length > 0;
+                 model.isAirportDataRequired = data.shopping_cart.pickup_place_type === 'airport' &&
+                   (legacyAirportRequired || configurableAirportRequired);
                  // In the html it must exist a id="hotel-form-section" and a atribute data-hotel-required="true"
                  var hotelSection = $('#hotel-form-section');
                  if (hotelSection.length > 0 )  {
@@ -500,15 +459,23 @@ require(['jquery',
       sessionStorage.setItem('booking_free_access_id', value);
     },
 
+    getReservationFormData: function() {
+      var reservation = $('form[name=reservation_form]').formParams(false);
+      if (reservation.create_customer_account !== 'true') {
+        delete reservation.account_password;
+      }
+      return reservation;
+    },
+
     /**
      * Checkout => Create a reservation
-     */  
+     */
     sendBookingRequest: function() { 
 
       var paymentAmountOverride = null;
 
       // Prepare the request data
-      var reservation = $('form[name=reservation_form]').formParams(false);
+      var reservation = this.getReservationFormData();
       if (typeof reservation.complete_action != 'undefined') {
         if (reservation.complete_action != 'pay_now') {
           reservation.payment = 'none';
@@ -524,18 +491,11 @@ require(['jquery',
         }
       }
       // Prepare phone prefix
-      if ($('#customer_phone').length) {
-        var countryData = $('#customer_phone').intlTelInput('getSelectedCountryData');
-        if (countryData != null) {
-          reservation.customer_phone_prefix = countryData.dialCode;
-        }
-      }
-      if ($('#customer_mobile_phone').length) {
-        var countryData = $('#customer_mobile_phone').intlTelInput('getSelectedCountryData');
-        if (countryData != null) {
-          reservation.customer_mobile_phone_prefix = countryData.dialCode;
-        }
-      }      
+      commonContactControls.appendPhonePrefixes(reservation, [
+        { inputSelector: '#customer_phone',        prefixKey: 'customer_phone_prefix' },
+        { inputSelector: '#customer_mobile_phone', prefixKey: 'customer_mobile_phone_prefix' },
+        { inputSelector: '#driver_phone',          prefixKey: 'driver_phone_prefix' }
+      ]);
       if (!$('.js-mb-delivery-slot').is(':visible')) {
         delete reservation.slot_time_from;
       }
@@ -688,9 +648,13 @@ require(['jquery',
           $('.mybooking_customer_legal_entity').hide();
           $('.mybooking_customer_individual').show();
         }
-        else {
+        else if (customerType == 'legal_entity') {
           $('.mybooking_customer_individual').hide();
           $('.mybooking_customer_legal_entity').show();
+        }
+        else {
+          $('.mybooking_customer_individual').hide();
+          $('.mybooking_customer_legal_entity').hide();
         }
 
       },
@@ -726,7 +690,7 @@ require(['jquery',
       sendReservationButtonClick: function() {
 
           // Form data
-          const reservationForm = $('form[name=reservation_form]').formParams(false);
+          const reservationForm = model.getReservationFormData();
 
           rentEngineMediator.onCheckout( model.coverages, 
                                          model.extras,
@@ -959,20 +923,27 @@ require(['jquery',
      */ 
     setupSignupForm: function() {
 
-      var self = this;
       if (document.getElementById('script_create_account')) {
         // Signup form
         var htmlSignup = tmpl('script_create_account');
         $('#payment_detail').before(htmlSignup);
         // Setup create account components
-        $('input[name=create_customer_account]').on('change', function(){
-          if ($(this).val() === 'true') {
-            $('.mybooking_rent_create_account_fields_container').show();
+          var $signupOptions = $('form[name=reservation_form] input[name=create_customer_account]');
+          var $signupFields = $('form[name=reservation_form] .mybooking_rent_create_account_fields_container');
+          var $password = $signupFields.find('input[name=account_password]');
+          $password.attr('autocomplete', 'new-password');
+
+          function updateSignupFields() {
+            var createAccount = $signupOptions.filter(':checked').val() === 'true';
+            $signupFields.toggle(createAccount);
+            $password.prop('disabled', !createAccount);
+            if (!createAccount) {
+              $password.val('');
           }
-          else {
-            $('.mybooking_rent_create_account_fields_container').hide();
           }
-        });      
+
+          $signupOptions.on('change', updateSignupFields);
+          updateSignupFields();
       }
 
     },
@@ -1017,166 +988,105 @@ require(['jquery',
       }
 
       // Load customer classifier
-      if (model.configuration.useCustomerClassifier && 
-          $('form[name=reservation_form]').find('select[name=customer_classifier_id]').length) {
-        model.loadCustomerClassifier();
+      if (model.configuration.useCustomerClassifier &&
+          $('form[name=reservation_form]').find('select[name="customer_classifier_id"]').length) {
+        commonIdentityControls.initCustomerClassifier({ requestLanguage: model.requestLanguage });
       }
 
-      // Configure customer type
-      $('#customer_type').on('change', function(){
-        controller.customerTypeChanged($(this).val());
-      });
+      // Initialize identity selects (nationality, document type, license type)
+      commonIdentityControls.initIdentitySelects({ requestLanguage: model.requestLanguage });
+
+      // Initialize customer_type select with static Engine values
+      commonIdentityControls.initCustomerType();
+
+      // Configure customer type change handler only when the control exists.
+      // Legacy/custom Complete templates without customer_type must not have
+      // their company/individual groups hidden as a side effect of the bundle.
+      var $customerType = $('select[name="customer_type"]');
+      if ($customerType.length) {
+        $customerType
+          .off('change.mybookingCustomerType')
+          .on('change.mybookingCustomerType', function() {
+            controller.customerTypeChanged($(this).val());
+          });
+        controller.customerTypeChanged($customerType.val());
+      }
 
       // Configure address country
 
-      // Load countries
-      var countries = i18next.t('common.countries', {returnObjects: true });
-      if (countries instanceof Object) {
-        var countryCodes = Object.keys(countries);
-        var countriesArray = countryCodes.map(function(value){ 
-                                return {id: value, text: countries[value], description: countries[value]};
-                             });
-      } 
-      else {
-        var countriesArray = [];
+      var countrySelectors = ['select[name=country]',
+                       'select[name=customer_origin_country]',
+                       'select[name=driver_address\\[country\\]]',
+                       'select[name=driver_origin_country]',
+                       'select[name=driver_driving_license_country]',
+                       'select[name=additional_driver_1_origin_country]',
+                       'select[name=additional_driver_1_driving_license_country]',
+                       'select[name=additional_driver_2_origin_country]',
+                       'select[name=additional_driver_2_driving_license_country]'];
+      for (var idx=0; idx<countrySelectors.length; idx++) {
+        commonAddressControls.initCountrySelector($(countrySelectors[idx]), '', {requestLanguage: model.requestLanguage});
       }
 
-      var values = ['','','','','','','','','']; 
-      if (commonServices.jsUseSelect2) {
-        // Setup country selector
-        var selectors = ['select[name=country]',
-                         'select[name=customer_origin_country]',
-                         'select[name=driver_address\\[country\\]]',
-                         'select[name=driver_origin_country]',
-                         'select[name=driver_driving_license_country]',
-                         'select[name=additional_driver_1_origin_country]',
-                         'select[name=additional_driver_1_driving_license_country]',
-                         'select[name=additional_driver_2_origin_country]',
-                         'select[name=additional_driver_2_driving_license_country]'];
-        console.log(selectors);
-        var $countrySelector = null;
-        for (var idx=0; idx<selectors.length; idx++) {
-          if ($(selectors[idx]).length > 0) { 
-            $countrySelector = $(selectors[idx]);    
-            if ($countrySelector.length > 0 && $countrySelector.prop('tagName') === 'SELECT' && typeof values[idx] !== 'undefined') {
-              $countrySelector.select2({
-                width: '100%',
-                theme: 'bootstrap4',                  
-                data: countriesArray
-              });
-              // Assign value
-              var value = (values[idx] !== null && values[idx] !== '' ? values[idx] : '');
-              $countrySelector.val(values[idx]);
-              $countrySelector.trigger('change');
-            }
-          }
-        }
-      }
-      else {
-        // Setup country selector
-        var selectors = ['country',
-                         'customer_origin_country', 
-                         'driver_address_country',
-                         'driver_origin_country',
-                         'driver_driving_license_country',
-                         'additional_driver_1_origin_country',
-                         'additional_driver_1_driving_license_country',
-                         'additional_driver_2_origin_country',
-                         'additional_driver_2_driving_license_country'
-                        ];
-        for (var idx=0; idx<selectors.length; idx++) { 
-          var countryElement = document.getElementById(selectors[idx]);
-          if (countryElement && countryElement.tagName === 'SELECT') {
-            var countriesDataSource = new MemoryDataSource(countriesArray);
-            var countryModel = (values[idx] == null ? '' : values[idx])
-            var selectorModel = new SelectSelector(selectors[idx],
-                countriesDataSource, countryModel, true, i18next.t('complete.reservationForm.select_country'));
-          }
-        }
-      }
+      // P4 SES: activate Complete descriptors only when the P4 state-code
+      // hook actually exists. This keeps legacy full-template overrides and
+      // partial legacy configs on their canonical text inputs instead of hiding
+      // state/city with no coded replacement.
+      var customerStateCodeSelector = '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-state-code';
+      var customerSesEnabled = !!model.configuration.sesHospedajes &&
+        $('select[name=country]').length > 0 &&
+        $('[name="state"]').length > 0 &&
+        $(customerStateCodeSelector).length > 0;
+      commonAddressControls.initAddressDescriptor({
+        enabled: customerSesEnabled,
+        requestLanguage: model.requestLanguage,
+        countrySelector: 'select[name=country]',
+        stateTextSelector: '[name="state"]',
+        stateCodeSelector: '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-state-code',
+        cityTextSelector: '[name="city"]',
+        cityCodeSelector: '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-city-code',
+        stateRequired: !!$('[name="state"]').prop('required'),
+        cityRequired: !!$('[name="city"]').prop('required'),
+        locked: false
+      });
+
+      // P4 SES: driver address descriptor follows the same compatibility gate.
+      var driverStateCodeSelector = '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-state-code';
+      var driverSesEnabled = !!model.configuration.sesHospedajes &&
+        $('select[name=driver_address\\[country\\]]').length > 0 &&
+        $('[name="driver_address[state]"]').length > 0 &&
+        $(driverStateCodeSelector).length > 0;
+      commonAddressControls.initAddressDescriptor({
+        enabled: driverSesEnabled,
+        requestLanguage: model.requestLanguage,
+        countrySelector: 'select[name=driver_address\\[country\\]]',
+        stateTextSelector: '[name="driver_address[state]"]',
+        stateCodeSelector: '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-state-code',
+        cityTextSelector: '[name="driver_address[city]"]',
+        cityCodeSelector: '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-city-code',
+        stateRequired: !!$('[name="driver_address[state]"]').prop('required'),
+        cityRequired: !!$('[name="driver_address[city]"]').prop('required'),
+        locked: false
+      });
 
       // Configure Telephone with prefix
-      //var countryCode = commonUI.intlTelInputCountryCode();
-      var countryCode = model.configuration.countryCode;
-      if (typeof countryCode === 'undefined' || countryCode == null) {
-        countryCode = commonUI.intlTelInputCountryCode(); 
-      }
+      commonContactControls.initPhones(
+        ['#customer_phone', '#customer_mobile_phone', '#driver_phone'],
+        model.configuration
+      );
 
-      if ($('#customer_phone').length) {
-        $("#customer_phone").intlTelInput({
-          initialCountry: countryCode,
-          separateDialCode: true,        
-          utilsScript: commonServices.phoneUtilsPath,
-          preferredCountries: [countryCode]
-        });
-      }
-
-      if ($("#customer_mobile_phone").length) {
-        $("#customer_mobile_phone").intlTelInput({
-          initialCountry: countryCode,
-          separateDialCode: true,
-          utilsScript: commonServices.phoneUtilsPath,
-          preferredCountries: [countryCode]
-        });
-      }
-
-      // Configure driver document id date
-      if (document.getElementById('driver_document_id_date_day')) {
-        new DateControl(document.getElementById('driver_document_id_date_day'),
-                        document.getElementById('driver_document_id_date_month'),
-                        document.getElementById('driver_document_id_date_year'),
-                        document.getElementById('driver_document_id_date'),
-                        commonSettings.language(model.requestLanguage));
-      }
-      if (document.getElementById('driver_document_id_expiration_date_day')) {
-        new DateControl(document.getElementById('driver_document_id_expiration_date_day'),
-                        document.getElementById('driver_document_id_expiration_date_month'),
-                        document.getElementById('driver_document_id_expiration_date_year'),
-                        document.getElementById('driver_document_id_expiration_date'),
-                        commonSettings.language(model.requestLanguage),
-                        undefined, 'future');
-      }
-      // Configure driver date of birth and driver license date
-      if (document.getElementById('driver_date_of_birth_day')) {
-        new DateControl(document.getElementById('driver_date_of_birth_day'),
-                        document.getElementById('driver_date_of_birth_month'),
-                        document.getElementById('driver_date_of_birth_year'),
-                        document.getElementById('driver_date_of_birth'),
-                        commonSettings.language(model.requestLanguage));
-      }
-      // Configure driver driving license date 
-      if (document.getElementById('driver_driving_license_date_day')) {
-        new DateControl(document.getElementById('driver_driving_license_date_day'),
-                        document.getElementById('driver_driving_license_date_month'),
-                        document.getElementById('driver_driving_license_date_year'),
-                        document.getElementById('driver_driving_license_date'),
-                        commonSettings.language(model.requestLanguage));
-      }
-      // Configure driver driving license expiration date 
-      if (document.getElementById('driver_driving_license_expiration_date_day')) {
-        new DateControl(document.getElementById('driver_driving_license_expiration_date_day'),
-                        document.getElementById('driver_driving_license_expiration_date_month'),
-                        document.getElementById('driver_driving_license_expiration_date_year'),
-                        document.getElementById('driver_driving_license_expiration_date'),
-                        commonSettings.language(model.requestLanguage),
-                        undefined, 'future');
-      }
-
-      // Configure additional driver driving license date 
-      if (document.getElementById('additional_driver_1_driving_license_date_day')) {
-        new DateControl(document.getElementById('additional_driver_1_driving_license_date_day'),
-                        document.getElementById('additional_driver_1_driving_license_date_month'),
-                        document.getElementById('additional_driver_1_driving_license_date_year'),
-                        document.getElementById('additional_driver_1_driving_license_date'),
-                        commonSettings.language(model.requestLanguage));
-      }
-      if (document.getElementById('additional_driver_2_driving_license_date_day')) {
-        new DateControl(document.getElementById('additional_driver_2_driving_license_date_day'),
-                        document.getElementById('additional_driver_2_driving_license_date_month'),
-                        document.getElementById('additional_driver_2_driving_license_date_year'),
-                        document.getElementById('additional_driver_2_driving_license_date'),
-                        commonSettings.language(model.requestLanguage));
-      }
+      // Configure date controls (modern wrappers + generic legacy fallback)
+      commonDateControls.setup({
+        root: $('form[name=reservation_form]'),
+        locale: commonSettings.language(model.requestLanguage),
+        legacyDirections: {
+          driver_document_id_expiration_date: 'future',
+          driver_driving_license_expiration_date: 'future',
+          additional_driver_1_document_id_expiration_date: 'future',
+          additional_driver_1_driving_license_expiration_date: 'future',
+          additional_driver_2_document_id_expiration_date: 'future',
+          additional_driver_2_driving_license_expiration_date: 'future'
+        }
+      });
 
       // Reservation Form is complete
       rentEngineMediator.onCompleteSetupReservationForm();
@@ -1221,18 +1131,23 @@ require(['jquery',
                     $('#reservation_error').show();
                 },
 
-                rules : {
+                rules : $.extend(
+                    commonFormValidation.buildIdentityRequiredRules(),
+                    {
                     'customer_classifier_id': {
-                      required: '#customer_classifier_id:visible'
+                      required: commonFormValidation.buildEngineRequiredIfRenderedFn('customer_classifier_id')
                     },
                     'customer_type': {
-                      required: '#customer_type:visible'
+                      required: commonFormValidation.buildEngineRequiredIfRenderedFn('customer_type')
                     },
                     'customer_company_name': {
                       required: '#customer_company_name:visible',
                     },
                     'customer_company_contact_name': {
                       required: '#customer_company_contact_name:visible',
+                    },
+                    'customer_company_document_id': {
+                      required: commonFormValidation.buildSelectorRequiredFn('#customer_company_document_id')
                     },
                     'customer_name': {
                       required: '#customer_name:visible',
@@ -1259,154 +1174,46 @@ require(['jquery',
                     'street': {
                         required: '#street[required]:visible'
                     },
+                    'number': {
+                        required: '#number[required]:visible'
+                    },
+                    'complement': {
+                        required: '#complement[required]:visible'
+                    },
                     'city': {
-                        required: '#city[required]:visible'
-                    },    
+                        required: commonFormValidation.buildPairedRequiredFn('[name="city"]', '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-city-code')
+                    },
                     'state': {
-                        required: '#state[required]:visible'
-                    }, 
+                        required: commonFormValidation.buildPairedRequiredFn('[name="state"]', '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-state-code')
+                    },
                     'zip': {
                         required: '#zip[required]:visible'
-                    }, 
+                    },
                     'country': {
-                        required: '#country[required]:visible'
+                        required: commonFormValidation.buildSelectorRequiredFn('select[name=country]')
                     },
-                    'driver_document_id_date_day': {
-                      required: "#driver_document_id_date_day[required]:visible"
+                    'driver_address[street]': {
+                        required: '[name="driver_address[street]"][required]:visible'
                     },
-                    'driver_document_id_date_month': {
-                      required: "#driver_document_id_date_month[required]:visible"
+                    'driver_address[number]': {
+                        required: '[name="driver_address[number]"][required]:visible'
                     },
-                    'driver_document_id_date_year': {
-                      required: "#driver_document_id_date_year[required]:visible"
+                    'driver_address[complement]': {
+                        required: '[name="driver_address[complement]"][required]:visible'
                     },
-                    'driver_document_id_date': {
-                      required: "#driver_document_id_date[required]:visible"
+                    'driver_address[city]': {
+                        required: commonFormValidation.buildPairedRequiredFn('[name="driver_address[city]"]', '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-city-code')
                     },
-                    'driver_document_id_expiration_date_day': {
-                      required: "#driver_document_id_expiration_date_day[required]:visible"
+                    'driver_address[state]': {
+                        required: commonFormValidation.buildPairedRequiredFn('[name="driver_address[state]"]', '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-state-code')
                     },
-                    'driver_document_id_expiration_date_month': {
-                      required: "#driver_document_id_expiration_date_month[required]:visible"
+                    'driver_address[zip]': {
+                        required: '[name="driver_address[zip]"][required]:visible'
                     },
-                    'driver_document_id_expiration_date_year': {
-                      required: "#driver_document_id_expiration_date_year[required]:visible"
+                    'driver_address[country]': {
+                        required: commonFormValidation.buildSelectorRequiredFn('select[name=driver_address\\[country\\]]')
                     },
-                    'driver_document_id_expiration_date': {
-                      required: "#driver_document_id_expiration_date[required]:visible"
-                    },
-                    'driver_date_of_birth_day': {
-                      required: "#driver_date_of_birth_day[required]:visible"
-                    },
-                    'driver_date_of_birth_month': {
-                      required: "#driver_date_of_birth_month[required]:visible"
-                    },
-                    'driver_date_of_birth_year': {
-                      required: "#driver_date_of_birth_year[required]:visible"
-                    },
-                    'driver_date_of_birth': {
-                        required: "#driver_date_of_birth[required]:visible"
-                    },
-                    'driver_driving_license_date_day': {
-                      required: "#driver_driving_license_date_day[required]:visible"                       
-                    },
-                    'driver_driving_license_date_month': {
-                      required: "#driver_driving_license_date_month[required]:visible"                         
-                    },
-                    'driver_driving_license_date_year': {
-                      required: "#driver_driving_license_date_year[required]:visible"                     
-                    },
-                    'driver_driving_license_date': {
-                      required: "#driver_driving_license_date[required]:visible"                        
-                    },
-                    'additional_driver_1_driving_license_date_day': {
-                      //required: "#additional_driver_1_driving_license_date_day:visible"
-                      required: function() {
-                        if ($('#additional_driver_1_driving_license_date_day').length) {
-                          if ($('#additional_driver_1_driving_license_date_day').attr('required')) {
-                            return true;
-                          }
-                        }
-                        return false;
-                      }  
-                    },
-                    'additional_driver_1_driving_license_date_month': {
-                      //required: "#additional_driver_1_driving_license_date_month:visible"
-                      required: function() {
-                        if ($('#additional_driver_1_driving_license_date_month').length) {
-                          if ($('#additional_driver_1_driving_license_date_month').attr('required')) {
-                            return true;
-                          }
-                        }
-                        return false;
-                      }                       
-                    },
-                    'additional_driver_1_driving_license_date_year': {
-                      //required: "#additional_driver_1_driving_license_date_year:visible"
-                      required: function() {
-                        if ($('#additional_driver_1_driving_license_date_year').length) {
-                          if ($('#additional_driver_1_driving_license_date_year').attr('required')) {
-                            return true;
-                          }
-                        }
-                        return false;
-                      }                        
-                    },
-                    'additional_driver_1_driving_license_date': {
-                        //required: "#additional_driver_1_driving_license_date:visible"
-                        required: function() {
-                          if ($('#additional_driver_1_driving_license_date').length) {
-                            if ($('#additional_driver_1_driving_license_date').attr('required')) {
-                              return true;
-                            }
-                          }
-                          return false;
-                        }                             
-                    },
-                    'additional_driver_2_driving_license_date_day': {
-                      //required: "#additional_driver_2_driving_license_date_day:visible"
-                      required: function() {
-                        if ($('#additional_driver_2_driving_license_date_day').length) {
-                          if ($('#additional_driver_2_driving_license_date_day').attr('required')) {
-                            return true;
-                          }
-                        }
-                        return false;
-                      }  
-                    },
-                    'additional_driver_2_driving_license_date_month': {
-                      //required: "#additional_driver_2_driving_license_date_month:visible"
-                      required: function() {
-                        if ($('#additional_driver_2_driving_license_date_month').length) {
-                          if ($('#additional_driver_2_driving_license_date_month').attr('required')) {
-                            return true;
-                          }
-                        }
-                        return false;
-                      }                       
-                    },
-                    'additional_driver_2_driving_license_date_year': {
-                      //required: "#additional_driver_2_driving_license_date_year:visible"
-                      required: function() {
-                        if ($('#additional_driver_2_driving_license_date_year').length) {
-                          if ($('#additional_driver_2_driving_license_date_year').attr('required')) {
-                            return true;
-                          }
-                        }
-                        return false;
-                      }                        
-                    },
-                    'additional_driver_2_driving_license_date': {
-                        //required: "#additional_driver_2_driving_license_date:visible"
-                        required: function() {
-                          if ($('#additional_driver_2_driving_license_date').length) {
-                            if ($('#additional_driver_2_driving_license_date').attr('required')) {
-                              return true;
-                            }
-                          }
-                          return false;
-                        }                             
-                    },                    
+
                     'number_of_adults': {
                         required: '#number_of_adults:visible'               
                     },
@@ -1462,7 +1269,7 @@ require(['jquery',
                         return $('#destination_accommodation').attr('required') === 'required' || model.isHotelDataRequired;
                       }
                     }
-                },
+                }),
 
                 messages : {
                     'customer_classifier_id': {
@@ -1471,10 +1278,12 @@ require(['jquery',
                     'customer_type': {
                       required: i18next.t('complete.reservationForm.validations.fieldRequired')
                     },
-                    'customer_company_name': {
-                      required: i18next.t('complete.reservationForm.validations.fieldRequired')
+                    'customer_company_name': {                      required: i18next.t('complete.reservationForm.validations.fieldRequired')
                     },
                     'customer_company_contact_name': {
+                      required: i18next.t('complete.reservationForm.validations.fieldRequired')
+                    },
+                    'customer_company_document_id': {
                       required: i18next.t('complete.reservationForm.validations.fieldRequired')
                     },
                     'customer_name': {
@@ -1564,46 +1373,56 @@ require(['jquery',
                 },
 
                 errorPlacement: function (error, element) {
-                    if (element.attr('type') == 'radio') {
+                    if (commonDateControls.placeError(error, element)) {
+                      // handled: canonical date error after visible date composite
+                    }
+                    else if (element.attr('type') == 'radio') {
                       if (element.parent() && element.parent().parent()) {
                         error.insertAfter(element.parent().parent());
                       }
                       else {
                         error.insertAfter(element.parent());
-                      }                    
+                      }
                     }
-                    else if (element.attr('name') == 'conditions_read_request_reservation' || 
-                      element.attr('name') == 'conditions_read_payment_on_delivery' || 
+                    else if (element.attr('name') == 'conditions_read_request_reservation' ||
+                      element.attr('name') == 'conditions_read_payment_on_delivery' ||
                       element.attr('name') == 'conditions_read_pay_now' ||
-                      element.attr('name') == 'privacy_read_request_reservation'  || 
-                      element.attr('name') == 'privacy_read_payment_on_delivery'  || 
+                      element.attr('name') == 'privacy_read_request_reservation'  ||
+                      element.attr('name') == 'privacy_read_payment_on_delivery'  ||
                       element.attr('name') == 'privacy_read_pay_now')
-                    { 
+                    {
                         error.insertAfter(element.parent());
                         element.parent().css('display', 'block');
                     }
                     else if (element.attr('name') == 'payment_method_select') {
                         error.insertAfter(document.getElementById('payment_method_select_error'));
                     }
-                    else if (element.attr('name') == 'customer_classifier_id' && 
-                             $('#customer_classifier_id + span.select2-container').length) {
-                        error.insertAfter('#customer_classifier_id + span.select2-container');
-                    }
-                    else if (element.attr('name') == 'slot_time_from' && 
+                    else if (element.attr('name') == 'slot_time_from' &&
                              $('#slot_time_from + span.select2-container').length) {
                         error.insertAfter('#slot_time_from + span.select2-container');
                     }
-                    else if (element.attr('name') == 'with_optional_external_driver' && 
+                    else if (element.attr('name') == 'with_optional_external_driver' &&
                              $('#with_optional_external_driver + span.select2-container').length) {
                         error.insertAfter('#with_optional_external_driver + span.select2-container');
                     }
-                    else if (element.attr('name') == 'driver_driving_license_country' && 
-                             $('#driver_driving_license_country + span.select2-container').length) {
-                        error.insertAfter('#driver_driving_license_country + span.select2-container');
-                    }    
-                    else if (element.attr('name') == 'country' && 
-                             $('#country + span.select2-container').length) {
-                        error.insertAfter('#country + span.select2-container');
+                    else if (commonFormValidation.identityErrorPlacement(error, element))
+                    {
+                        // handled: identity selects (classifier, country, nationality, document, license)
+                    }
+                    else if ((element.attr('name') === 'state' &&
+                              commonFormValidation.placeErrorAfterActiveAlternate(error, element,
+                                '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-state-code')) ||
+                             (element.attr('name') === 'city' &&
+                              commonFormValidation.placeErrorAfterActiveAlternate(error, element,
+                                '.js-mb-ses-address[data-mb-address-scope="customer"] .js-mb-ses-city-code')) ||
+                             (element.attr('name') === 'driver_address[state]' &&
+                              commonFormValidation.placeErrorAfterActiveAlternate(error, element,
+                                '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-state-code')) ||
+                             (element.attr('name') === 'driver_address[city]' &&
+                              commonFormValidation.placeErrorAfterActiveAlternate(error, element,
+                                '.js-mb-ses-address[data-mb-address-scope="driver"] .js-mb-ses-city-code')))
+                    {
+                        // handled: SES code select error after Select2 container
                     }
                     else
                     {
@@ -1615,6 +1434,11 @@ require(['jquery',
                 errorClass : 'form-reservation-error'
 
             }
+        );
+
+        commonDateControls.applyValidationRules(
+          $('form[name=reservation_form]'),
+          i18next.t('complete.reservationForm.validations.datePatternInvalid')
         );
 
     },
@@ -1726,40 +1550,6 @@ require(['jquery',
     },
 
     // -------------------- View Updates
-
-    /**
-     * Update customer classifier
-     */ 
-    updateCustomerClassifiers: function() {
-      var $customerClassifierSelector = null;
-      if (commonServices.jsUseSelect2) {
-        $customerClassifierSelector = $('#customer_classifier_id');
-        if ($customerClassifierSelector.length > 0) {
-          $customerClassifierSelector.select2({
-            placeholder: i18next.t('common.selectOption'),
-            allowClear: true,
-            width: '100%',
-            theme: 'bootstrap4',                  
-            data: model.customerClassifiers
-          });
-          $customerClassifierSelector.val('');
-          $customerClassifierSelector.trigger('change');
-        }
-      }
-      else {
-        // Setup customer classifier
-        if (document.getElementById('customer_classifier_id')) {
-          var customerClassifierDataSource = new MemoryDataSource(model.customerClassifiers);
-          var customerClassifierModel = null;
-          var selectorModel = new SelectSelector('customer_classifier_id',
-                                                 customerClassifierDataSource, 
-                                                 customerClassifierModel, 
-                                                 true, 
-                                                 i18next.t('common.selectOption'));
-        }
-      }
-
-    },
 
     /**
      * Updates the shopping card when the shopping cart is loaded

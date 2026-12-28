@@ -261,16 +261,16 @@ define("commonTranslations", [], function () {
             ZM: "Zambia",
             ZW: "Zimbabwe",
           },
-          days: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  day",
-          days_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  days",
-          hours: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  hour",
-          hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  hours",
-          minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  minute",
-          minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  minutes",
-          error: "We are sorry. There was an error in the process",
+          days: "&nbsp;<u><b>{{count}}</b></u>&nbsp; day",
+          days_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; days",
+          hours: "&nbsp;<u><b>{{count}}</b></u>&nbsp; hour",
+          hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; hours",
+          minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minute",
+          minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minutes",
+          error: "Sorry. An error occurred during the process.",
           welcomeConnectedUser:
-            "Welcome <b>{{name}}</b> you can proceed with your reservation",
-          invalid_user_password: "Invalid user or password",
+            "Welcome <b>{{name}}</b>, you can proceed with your reservation.",
+          invalid_user_password: "Invalid username or password",
           second_factor: {
             email_sent: "We have sent a code to {{email}}. It is valid for 10 minutes.",
             authenticator: "Enter the code from your authenticator app (or a recovery code).",
@@ -291,9 +291,9 @@ define("commonTranslations", [], function () {
           required: "Required",
           selectOption: "Select an option",
           processSuccess: "Process completed successfully",
-          processError: "We are sorry. There was an error in the process",
+          processError: "Sorry. An error occurred during the process.",
           duplicateTab:
-            "You cannot duplicate the tab in the reservation process. Please go to the home page and start the process again.",
+            "You cannot duplicate the tab during the reservation process. Please go to the home page and start the process again.",
         },
         password_forgotten: {
           message:
@@ -303,7 +303,7 @@ define("commonTranslations", [], function () {
         },
         change_password: {
           message:
-            "The password has been changed. You can now access with your username and password",
+            "The password has been changed. You can now log in with your username and password.",
         },
         extra: {
           daily_amount: "{{oneUnitPrice}} per day",
@@ -313,7 +313,7 @@ define("commonTranslations", [], function () {
         },
         contact: {
           form_errors: "Please, check the errors",
-          validate_captcha: "Please, validate captcha",
+          validate_captcha: "Please validate the captcha",
           validations: {
             nameRequired: "Name is required",
             surnameRequired: "Surname is required",
@@ -326,24 +326,24 @@ define("commonTranslations", [], function () {
           error_sending_message: "Error sending message",
         },
         calendar_selector: {
-          min_time: "The collection of the previous reservation is at {{time}}",
-          max_time: "The delivery of the next reservation is at {{time}}",
+          min_time: "The previous reservation return is at {{time}}",
+          max_time: "The next reservation delivery is at {{time}}",
           min_duration: "{{days}}d",
           busy: "Busy",
           no_deliveries_collection:
-            "Day does not accept delivery or collection",
+            "This day does not accept deliveries or returns",
           delivery_not_allowed:
-            "It is not possible to deliver on the date.",
+            "It is not possible to deliver on this date.",
           collection_not_allowed:
-            "It is not possible to return on the date.",
+            "It is not possible to return on this date.",
         },
         selector: {
           select: "Select",
           select_pickup_place: "Select pickup place",
           select_return_place: "Select return place",
           another_place: "Exact address",
-          error_loading_data: "We are sorry. There was an error loading data",
-          error_min_days: "We are sorry, it does not meet the minimum number of days. Please select an extra day or try selecting another return time.",
+          error_loading_data: "Sorry. An error occurred while loading the data.",
+          error_min_days: "Sorry, the minimum number of days is not met. Please select one extra day or try selecting another return time.",
           validations: {
             pickupPlaceRequired: "Pickup place required",
             dateFromRequired: "Date required",
@@ -351,20 +351,20 @@ define("commonTranslations", [], function () {
             returnPlaceRequired: "Return place required",
             dateToRequired: "Date required",
             timeToRequired: "Time required",
-            sameDayTimeToGreaterTimeFrom: "Must be later than delivery time",
+            sameDayTimeToGreaterTimeFrom: "Must be later than the delivery time",
             acceptAge:
               "You must confirm that you are older than {{years}} years",
-            promotionCodeInvalid: "Promotion code is not valid",
+            promotionCodeInvalid: "The promotion code is not valid",
             durationLimit: "You cannot select a duration that exceeds the opening hours",
           },
         },
         chooseProduct: {
           loadShoppingCart: {
-            error: "We are sorry. There was an error performing the search",
+            error: "Sorry. An error occurred while performing the search.",
           },
           selectProduct: {
             productNotSelected: "Please, select the vehicle.",
-            error: "We are sorry. There was an error selecting the vehicle",
+            error: "Sorry. An error occurred while selecting the vehicle.",
           },
           selectUnits: "Select units",
           units: "{{count}} unit",
@@ -374,30 +374,34 @@ define("commonTranslations", [], function () {
         },
         chooseExtras: {
           loadShoppingCart: {
-            error: "We are sorry. There was an error loading data.",
+            error: "Sorry. An error occurred while loading the information.",
           },
           selectExtra: {
-            error: "We are sorry. There was an error updating the extra.",
+            error: "Sorry. An error occurred while updating the extra.",
           },
           deleteExtra: {
-            error: "We are sorry. There was an error removing the extra.",
+            error: "Sorry. An error occurred while removing the extra.",
           },
         },
         complete: {
           loadShoppingCart: {
-            error: "We are sorry. There was an error loading data.",
+            error: "Sorry. An error occurred while loading the information.",
           },
           selectExtra: {
-            error: "We are sorry. There was an error updating the extra.",
+            error: "Sorry. An error occurred while updating the extra.",
           },
           deleteExtra: {
-            error: "We are sorry. There was an error removing the extra.",
+            error: "Sorry. An error occurred while removing the extra.",
           },
           promotionCode: {
             error:
-              "We are sorry. There was an error checking the promotion code",
+              "Sorry. An error occurred while checking the promotion code.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Individual",
+              "company": "Company"
+            },
             errors: "Please check the errors in the reservation form.",
             total_payment: "Pay {{amount}}",
             payment_button: "Pay {{amount}}",
@@ -423,7 +427,7 @@ define("commonTranslations", [], function () {
               documentIdInvalidFormat: "Invalid document ID number",
               drivingLicenseNumberInvalidFormat: "Invalid driving license number",
               driverDateOfBirthRequired: "Driver date of birth is required",
-              numberOfAdultsRequired: "Number in party required",
+              numberOfAdultsRequired: "Number of people is required",
               conditionsReadRequired:
                 "Please, check that you have read the terms and conditions",
               privacyPolicyRequired:
@@ -433,21 +437,21 @@ define("commonTranslations", [], function () {
             },
           },
           createReservation: {
-            error: "We are sorry. There was an error creating the reservation.",
+            error: "Sorry. An error occurred while creating the reservation.",
           },
         },
         summary: {
           loadReservation: {
-            error: "We are sorry. There was an error loading the reservation.",
+            error: "Sorry. An error occurred while loading the reservation.",
           },
         },
         myReservation: {
-          confirmDriverIsCustomer: "Are you sure you want to make the change? Review the form once confirmed. This change may affect the values ​​of some information.",
+          confirmDriverIsCustomer: "Are you sure you want to make the change? Review the form once confirmed. This change may affect the values of some information.",
           select_country: "Select country",
           select_nationality: "Select nationality",
           select_type_document: "Select type of document",
           loadReservation: {
-            error: "We are sorry. There was an error loading the reservation.",
+            error: "Sorry. An error occurred while loading the reservation.",
           },
           pay: {
             total_payment: "Pay {{amount}}",
@@ -465,7 +469,7 @@ define("commonTranslations", [], function () {
           },
           updateReservation: {
             success: "Reservation updated successfully",
-            error: "We are sorry. There was an error updating the reservation",
+            error: "Sorry. An error occurred while updating the reservation.",
           },
           validations: {
             privacyPolicyRequired: "You have not marked that you have read the privacy policy"
@@ -501,22 +505,22 @@ define("commonTranslations", [], function () {
         activities: {
           common: {
             errorLoadingData:
-              "We are sorry. There was an error loading information",
-            errorUpdatingData: "We are sorry. There was an error updating data",
+              "Sorry. An error occurred while loading the information.",
+            errorUpdatingData: "Sorry. An error occurred while updating the information.",
             dataUpdateOk: "Data updated successfully",
           },
           calendarWidget: {
             selectTickets: "You have not selected any tickets",
             fullPlaces: "Full capacity",
             fewPlacesWarning: "Last places",
-            fewNoPlacesWarning: "Last turns",
+            fewNoPlacesWarning: "Last places",
           },
           multipleDates: {
             selectDate: "Please select the date",
           },
           checkout: {
             errorCreatingOrder:
-              "We are sorry. There was an error creating the reservation",
+              "Sorry. An error occurred while creating the order.",
             errors: "Please check the errors in the reservation form.",
             validations: {
               customerNameRequired: "Customer name is required",
@@ -556,7 +560,7 @@ define("commonTranslations", [], function () {
           chooseVehicle: {
             vehicleFound:
               "<strong>{{available}}</strong>&nbsp;available vehicles found",
-            vehicleNotFound: "We are sorry. Not available vehicles found",
+            vehicleNotFound: "Sorry. No available vehicles were found for those dates.",
           },
         },
         planning: {
@@ -842,8 +846,8 @@ define("commonTranslations", [], function () {
           minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minutos",
           error: "Lo sentimos. Se ha producido un error en el proceso.",
           welcomeConnectedUser:
-            "Bienvenido <b>{{name}}</b>, puede proceder con su reserva",
-          invalid_user_password: "El usuario o el password no son válidos",
+            "Bienvenido <b>{{name}}</b>, puede proceder con su reserva.",
+          invalid_user_password: "El usuario o la contraseña no son válidos",
           second_factor: {
             email_sent: "Te hemos enviado un código a {{email}}. Es válido durante 10 minutos.",
             authenticator: "Introduce el código de tu aplicación de autenticación (o un código de recuperación).",
@@ -864,7 +868,7 @@ define("commonTranslations", [], function () {
           required: "Obligatorio",
           selectOption: "Seleccionar una opción",
           processSuccess: "Proceso realizado con éxito",
-          processError: "Lo sentimos. Se ha producido un error en el proceso",          
+          processError: "Lo sentimos. Se ha producido un error en el proceso.",
           duplicateTab:
             "No se puede duplicar la pestaña en el proceso de reserva. Por favor, vaya a la página de inicio e inicie el proceso de nuevo.",
         },
@@ -885,7 +889,7 @@ define("commonTranslations", [], function () {
         },
         contact: {
           form_errors: "Por favor, revise los errores",
-          validate_captcha: "Por favor, valide captcha",
+          validate_captcha: "Por favor, valide el captcha",
           validations: {
             nameRequired: "El nombre es obligatorio",
             surnameRequired: "Los apellidos son obligatorios",
@@ -895,7 +899,7 @@ define("commonTranslations", [], function () {
             privacyPolicyRequired: "No ha marcado que ha leído la política de privacidad"
           },
           message_sent_successfully: "Mensaje enviado con éxito",
-          error_sending_message: "Error enviando mensaje",
+          error_sending_message: "Error al enviar el mensaje",
         },
         calendar_selector: {
           min_time: "La devolución de la reserva anterior es a las {{time}}",
@@ -904,9 +908,9 @@ define("commonTranslations", [], function () {
           busy: "Ocupado",
           no_deliveries_collection: "El día no acepta entregas ni devoluciones",
           delivery_not_allowed:
-            "No es posible entregar en la fecha.",
+            "No es posible entregar en esa fecha.",
           collection_not_allowed:
-            "No es posible devolver en la fecha.",
+            "No es posible devolver en esa fecha.",
         },
         selector: {
           select: "Seleccionar",
@@ -914,7 +918,7 @@ define("commonTranslations", [], function () {
           select_return_place: "Seleccionar lugar de devolución",
           another_place: "Dirección exacta",
           error_loading_data:
-            "Lo sentimos. Se ha producido un error cargando los datos",
+            "Lo sentimos. Se ha producido un error al cargar los datos.",
           error_min_days: "Lo lamentamos, no cumple el mínimo de días. Por favor, seleccione un día más o pruebe a seleccionar otro horario de devolución.",
           validations: {
             pickupPlaceRequired: "Lugar de entrega obligatorio",
@@ -923,9 +927,9 @@ define("commonTranslations", [], function () {
             returnPlaceRequired: "Lugar de devolución obligatorio",
             dateToRequired: "Fecha obligatoria",
             timeToRequired: "Hora obligatoria",
-            sameDayTimeToGreaterTimeFrom: "Debe ser mayor que la entrega",
+            sameDayTimeToGreaterTimeFrom: "Debe ser posterior a la entrega",
             acceptAge: "Debe confirmar que es mayor de {{years}} años",
-            promotionCodeInvalid: "Código de promoción no es válido",
+            promotionCodeInvalid: "El código de promoción no es válido",
             durationLimit: "No puedes seleccionar una duración que exceda el horario de apertura"
           },
         },
@@ -974,9 +978,13 @@ define("commonTranslations", [], function () {
           },
           promotionCode: {
             error:
-              "Lo sentimos. Se ha producido un error al validar el código de promoción",
+              "Lo sentimos. Se ha producido un error al validar el código de promoción.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Particular",
+              "company": "Compañía"
+            },
             errors: "El formulario contiene errores. Por favor, revíselo",
             total_payment: "Pagar {{amount}}",
             payment_button: "Pagar {{amount}}",
@@ -994,7 +1002,7 @@ define("commonTranslations", [], function () {
               customerEmailRequired:
                 "Correo electrónico del cliente obligatorio",
               customerEmailInvalidFormat:
-                "El formato del correo electrónico no es válido",
+                "Dirección de correo electrónico no válida",
               customerEmailConfirmationRequired:
                 "Confirmación del correo electrónico del cliente obligatorio",
               customerEmailConfirmationEqualsEmail:
@@ -1006,7 +1014,7 @@ define("commonTranslations", [], function () {
               drivingLicenseNumberInvalidFormat: "Número de carnet de conducir inválido",
               driverDateOfBirthRequired:
                 "Fecha de nacimiento del conductor obligatoria",
-              numberOfAdultsRequired: "Número de personas obligatorio",
+              numberOfAdultsRequired: "El número de personas es obligatorio",
               conditionsReadRequired:
                 "No ha marcado que ha leído las condiciones",
               privacyPolicyRequired:
@@ -1027,7 +1035,7 @@ define("commonTranslations", [], function () {
           },
         },
         myReservation: {
-          confirmDriverIsCustomer: "¿Está seguro que desea realizar el cambio? Revise el formulario una vez confirmado. Este cambio puede afectar los valores de alguna información.",
+          confirmDriverIsCustomer: "¿Está seguro de que desea realizar el cambio? Revise el formulario una vez confirmado. Este cambio puede afectar a los valores de alguna información.",
           select_country: "Seleccionar país",
           select_nationality: "Seleccionar nacionalidad",
           select_type_document: "Seleccionar tipo de documento",
@@ -1052,7 +1060,7 @@ define("commonTranslations", [], function () {
           updateReservation: {
             success: "La reserva se ha actualizado.",
             error:
-              "Lo sentimos, se ha producido un error actualizando la reserva",
+              "Lo sentimos. Se ha producido un error actualizando la reserva.",
           },
           validations: {
             privacyPolicyRequired: "No ha marcado que ha leído la política de privacidad"
@@ -1088,23 +1096,23 @@ define("commonTranslations", [], function () {
         activities: {
           common: {
             errorLoadingData:
-              "Lo sentimos. Se ha producido un error al obtener la información",
+              "Lo sentimos. Se ha producido un error al obtener la información.",
             errorUpdatingData:
-              "Lo sentimos. Se ha producido un error al actualizar la información",
+              "Lo sentimos. Se ha producido un error al actualizar la información.",
             dataUpdateOk: "Datos actualizados con éxito",
           },
           calendarWidget: {
             selectTickets: "No ha seleccionado ninguna persona",
             fullPlaces: "Completo",
             fewPlacesWarning: "Últimas plazas",
-            fewNoPlacesWarning: "Últimos horarios",
+            fewNoPlacesWarning: "Últimas plazas",
           },
           multipleDates: {
             selectDate: "Por favor, seleccione la fecha",
           },
           checkout: {
             errorCreatingOrder:
-              "Lo sentimos. Se ha producido un error creando la reserva",
+              "Lo sentimos. Se ha producido un error al crear el pedido.",
             errors: "Por favor, revise los errores.",
             validations: {
               customerNameRequired: "Nombre del cliente obligatorio",
@@ -1112,7 +1120,7 @@ define("commonTranslations", [], function () {
               customerEmailRequired:
                 "Correo electrónico del cliente obligatorio",
               customerEmailInvalidFormat:
-                "El formato del correo electrónico no es válido",
+                "Dirección de correo electrónico no válida",
               customerEmailConfirmationRequired:
                 "Confirmación del correo electrónico del cliente obligatorio",
               customerEmailConfirmationEqualsEmail:
@@ -1149,7 +1157,7 @@ define("commonTranslations", [], function () {
             vehicleFound:
               "Hemos encontrado&nbsp;<strong>{{available}}</strong>&nbsp;vehículos disponibles",
             vehicleNotFound:
-              "Lo sentimos. No hemos encontrados vehículos disponibles en esas fechas",
+              "Lo sentimos. No hemos encontrado vehículos disponibles en esas fechas.",
           },
         },
         planning: {
@@ -1162,7 +1170,7 @@ define("commonTranslations", [], function () {
         shiftPicker: {
           no_data_found: "No se han encontrado datos",
           generic_error: "Lo lamentamos, se ha producido un error.",
-          turn_not_available: "Ese turno no esta disponible",
+          turn_not_available: "Ese turno no está disponible.",
           min_max_units_error: "El número mínimo de unidades supera al máximo."
         }
       },
@@ -1170,6 +1178,8 @@ define("commonTranslations", [], function () {
     ca: {
       translation: {
         common: {
+          "processSuccess": "Procés realitzat correctament",
+          "processError": "Ho sentim. S'ha produït un error en el procés.",
           countries: {
             ES: "Espanya",
             GB: "Regne Unit",
@@ -1433,10 +1443,10 @@ define("commonTranslations", [], function () {
           hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; hores",
           minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minut",
           minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minuts",
-          error: "Ho sentim. S'ha produit un error al procès",
+          error: "Ho sentim. S'ha produït un error en el procés.",
           welcomeConnectedUser:
-            "Benvingut <b>{{name}}</b>, pot procedir amb la seva reserva",
-          invalid_user_password: "L'usuari o la clau no són correctes",
+            "Benvingut <b>{{name}}</b>, podeu continuar amb la reserva.",
+          invalid_user_password: "L'usuari o la contrasenya no són vàlids",
           second_factor: {
             email_sent: "T'hem enviat un codi a {{email}}. És vàlid durant 10 minuts.",
             authenticator: "Introdueix el codi de la teva aplicació d'autenticació (o un codi de recuperació).",
@@ -1457,7 +1467,7 @@ define("commonTranslations", [], function () {
           required: "Obligatori",
           selectOption: "Escollir una opció",
           duplicateTab:
-            "No podeu duplicar la pestanya en el procés de reserva. Aneu a la pàgina d'inici i torneu a iniciar el procés.",
+            "No podeu duplicar la pestanya durant el procés de reserva. Aneu a la pàgina d'inici i torneu a iniciar el procés.",
         },
         password_forgotten: {
           message:
@@ -1467,7 +1477,7 @@ define("commonTranslations", [], function () {
         },
         change_password: {
           message:
-            "La contrasenya s'ha canviat. Ara podeu accedir amb el vostre nom d’usuari i contrasenya",
+            "La contrasenya s'ha canviat. Ara podeu accedir amb el vostre nom d'usuari i contrasenya.",
         },
         extra: {
           daily_amount: "{{oneUnitPrice}}/dia",
@@ -1477,7 +1487,7 @@ define("commonTranslations", [], function () {
         },
         contact: {
           form_errors: "Si us plau, reviseu els errors",
-          validate_captcha: "Si us plau, valideu captcha",
+          validate_captcha: "Si us plau, valideu el captcha",
           validations: {
             nameRequired: "El nom és obligatori",
             surnameRequired: "Els cognoms són obligatoris",
@@ -1490,25 +1500,25 @@ define("commonTranslations", [], function () {
           error_sending_message: "S'ha produït un error enviant el missatge",
         },
         calendar_selector: {
-          min_time: "La recollida de la reserva anterior és a les {{time}}",
-          max_time: "L'entrega de la propera reserva és a les {{time}}",
+          min_time: "La devolució de la reserva anterior és a les {{time}}",
+          max_time: "El lliurament de la propera reserva és a les {{time}}",
           min_duration: "{{days}}d",
           busy: "Ocupat",
           no_deliveries_collection:
-            "El dia no accepte lliraments ni devolucions",
+            "El dia no accepta lliuraments ni devolucions",
           delivery_not_allowed:
-            "No es pot lliurar en la data.",
+            "No es pot lliurar en aquesta data.",
           collection_not_allowed:
-            "No és possible tornar a la data.",
+            "No és possible retornar en aquesta data.",
         },
         selector: {
           select: "Seleccionar",
-          select_pickup_place: "Seleccionar el lloc de lliurament",
-          select_return_place: "Seleccionar el lloc de devolució",
+          select_pickup_place: "Seleccioneu el lloc de lliurament",
+          select_return_place: "Seleccioneu el lloc de devolució",
           another_place: "Adreça exacta",
           error_loading_data:
-            "Ho sentim. S'ha prodit un error carregant les dades",
-          error_min_days: "Ho lamentem, no compleix el mínim de dies. Si us plau, seleccioneu un dia més o proveu a seleccionar un altre horari de devolució.",
+            "Ho sentim. S'ha produït un error en carregar les dades.",
+          error_min_days: "Ho lamentem, no es compleix el mínim de dies. Si us plau, seleccioneu un dia més o proveu de seleccionar un altre horari de devolució.",
           validations: {
             pickupPlaceRequired: "El lloc de lliurament és obligatori",
             dateFromRequired: "La data és obligatòria",
@@ -1517,7 +1527,7 @@ define("commonTranslations", [], function () {
             dateToRequired: "La data és obligatòria",
             timeToRequired: "L'hora és obligatòria",
             sameDayTimeToGreaterTimeFrom:
-              "Ha de ser posterior que la de lliurament",
+              "Ha de ser posterior al lliurament",
             acceptAge: "Si us plau, confirmi que és més gran de {{years}} anys",
             promotionCodeInvalid: "El codi de promoció no és vàlid",
             selectPaymentMethod: "Si us plau, escollir la forma de pagament",
@@ -1527,14 +1537,14 @@ define("commonTranslations", [], function () {
         },
         chooseProduct: {
           loadShoppingCart: {
-            error: "Ho sentim. S'ha produit un error al realitzar la cerca.",
+            error: "Ho sentim. S'ha produït un error en realitzar la cerca.",
           },
           selectProduct: {
             productNotSelected: "Si us plau, realitzi la selecció del vehicle.",
             error:
-              "Ho sentim. S'ha produit un error al realitzar la selecció del vehicle.",
+              "Ho sentim. S'ha produït un error en seleccionar el vehicle.",
           },
-          selectUnits: "Escollir unitats",
+          selectUnits: "Seleccioneu unitats",
           units: "{{count}} unitat",
           units_plural: "{{count}} unitats",
           max_duration: "La durada màxima és de {{duration}}",
@@ -1542,37 +1552,43 @@ define("commonTranslations", [], function () {
         },
         chooseExtras: {
           loadShoppingCart: {
-            error: "Ho sentim. S'ha produït un error al carregar l'informació.",
+            error: "Ho sentim. S'ha produït un error en carregar la informació.",
           },
           selectExtra: {
-            error: "Ho sentim. S'ha produït un error al seleccionar l'extra.",
+            error: "Ho sentim. S'ha produït un error en actualitzar l'extra.",
           },
           deleteExtra: {
-            error: "Ho sentim. S'ha produït un error a l'eliminar l'extra.",
+            error: "Ho sentim. S'ha produït un error en eliminar l'extra.",
           },
         },
         complete: {
           loadShoppingCart: {
-            error: "Ho sentim. S'ha produït un error al carregar l'informació.",
+            error: "Ho sentim. S'ha produït un error en carregar la informació.",
           },
           selectExtra: {
-            error: "Ho sentim. S'ha produït un error al seleccionar l'extra.",
+            error: "Ho sentim. S'ha produït un error en actualitzar l'extra.",
           },
           deleteExtra: {
-            error: "Ho sentim. S'ha produït un error a l'eliminar l'extra.",
+            error: "Ho sentim. S'ha produït un error en eliminar l'extra.",
           },
           promotionCode: {
             error:
-              "Ho sentim. S'ha produït un error verificant el codi de promoció.",
+              "Ho sentim. S'ha produït un error en verificar el codi de promoció.",
           },
           reservationForm: {
-            errors: "Si us plau, reviseu els errors",
+            "customerType": {
+              "individual": "Particular",
+              "company": "Empresa"
+            },
+            errors: "Si us plau, reviseu els errors del formulari de reserva.",
             total_payment: "Pagar {{amount}}",
             payment_button: "Pagar {{amount}}",
             booking_amount:
               "Per confirmar la reserva s'ha de realitzar un pagament de <strong>{{amount}}</strong>.",
             select_country: "Escollir país",
             validations: {
+              "selectPaymentMethod": "Si us plau, seleccioneu la forma de pagament",
+              "datePatternInvalid": "Format de data no vàlid",
               fieldRequired: "Camp obligatori",
               invalidValue: "El valor no és vàlid",
               passwordCheck:
@@ -1591,43 +1607,43 @@ define("commonTranslations", [], function () {
               customerPhoneNumberRequired:
                 "El telèfon del client és obligatori",
               customerPhoneNumberMinLength:
-                "El tamany mínim del telèfon és de 9 digits",
+                "La mida mínima del número de telèfon del client no és vàlida",
               documentIdInvalidFormat: "Número de document invàlid",
               drivingLicenseNumberInvalidFormat: "Número de carnet de conduir invàlid",
               driverDateOfBirthRequired:
                 "La data de naixement del conductor és obligatòria",
               numberOfAdultsRequired: "El nombre de persones és obligatori",
-              conditionsReadRequired: "No ha llegit les condicions",
+              conditionsReadRequired: "Si us plau, confirmeu que heu llegit les condicions",
               privacyPolicyRequired: "No ha llegit la política de privacitat",
             },
           },
           createReservation: {
             error:
-              "Ho sentim. S'ha produït un error registrant la reserva o sol.licitud",
+              "Ho sentim. S'ha produït un error en registrar la reserva o sol·licitud.",
           },
         },
         summary: {
           loadReservation: {
-            error: "Ho sentim. S'ha produït un error al carregar l'informació.",
+            error: "Ho sentim. S'ha produït un error en carregar la reserva.",
           },
         },
         myReservation: {
-          confirmDriverIsCustomer: "Estàs segur que voleu fer el canvi? Reviseu el formulari una vegada confirmat. Aquest canvi pot afectar els paràmetres d'alguna informació.",
+          confirmDriverIsCustomer: "Esteu segur que voleu fer el canvi? Reviseu el formulari una vegada confirmat. Aquest canvi pot afectar els valors d'alguna informació.",
           select_country: "Escollir país",
           select_nationality: "Seleccioneu la nacionalitat",
           select_type_document: "Seleccioneu el tipus de document",
           loadReservation: {
-            error: "Ho sentim. S'ha produït un error al carregar l'informació.",
+            error: "Ho sentim. S'ha produït un error en carregar la reserva.",
           },
           pay: {
             total_payment: "Pagar {{amount}}",
             payment_button: "Pagar {{amount}}",
-            paymentMethodRequired: "Si us plau, escolli el medi de pagament",
-            depositPaymentMethodRequired: "Si us plau, escolli el medi de pagament",
+            paymentMethodRequired: "Si us plau, seleccioneu la forma de pagament.",
+            depositPaymentMethodRequired: "Si us plau, seleccioneu la forma de pagament.",
             booking_amount:
               "Per confirmar la reserva s'ha de realitzar un pagament de <strong>{{amount}}</strong>.",
             pending_amount:
-              "Pot realitzar el pagament, per avançat, de l'import pendent de la seva reserva, <strong>{{amount}}</strong>",
+              "Podeu realitzar el pagament, per avançat, de l'import pendent de la reserva, <strong>{{amount}}</strong>",
           },
           deposit: {
             total_deposit: "Total fiança: {{amount}}",
@@ -1635,7 +1651,7 @@ define("commonTranslations", [], function () {
           },
           updateReservation: {
             success: "Reserva actualitzada",
-            error: "Ho sentim. S'ha produït un error actualitzant la reserva",
+            error: "Ho sentim. S'ha produït un error en actualitzar la reserva.",
           },
           validations: {
             privacyPolicyRequired: "No ha marcat que ha llegit la política de privadesa"
@@ -1671,23 +1687,23 @@ define("commonTranslations", [], function () {
         activities: {
           common: {
             errorLoadingData:
-              "Ho sentim. S'ha produït un error al carregar l'informació.",
+              "Ho sentim. S'ha produït un error en carregar la informació.",
             errorUpdatingData:
-              "Ho sentim. S'ha produït un error actualitzant l'informació.",
+              "Ho sentim. S'ha produït un error en actualitzar la informació.",
             dataUpdateOk: "Les dades s'han actualitzat.",
           },
           calendarWidget: {
             selectTickets: "No ha escollit el número de persones",
             fullPlaces: "Complet",
-            fewPlacesWarning: "Darrares places",
-            fewNoPlacesWarning: "Darrers horaris",
+            fewPlacesWarning: "Darreres places",
+            fewNoPlacesWarning: "Darreres places",
           },
           multipleDates: {
             selectDate: "Si us plau, triï una data",
           },
           checkout: {
             errorCreatingOrder:
-              "Ho sentim. S'ha produït un error al crear la reserva.",
+              "Ho sentim. S'ha produït un error en crear la comanda.",
             errors: "Si us plau, reviseu els errors",
             validations: {
               customerNameRequired: "El nom del client és obligatori",
@@ -1715,9 +1731,9 @@ define("commonTranslations", [], function () {
             deposit_amount:
               "Per confirmar la reserva s'ha de realitzar un pagament de <strong>{{amount}}</strong>.",
             pending_amount:
-              "Pot realitzar el pagament de l'import pendent de la seva reserva, <strong>{{amount}}</strong>",
+              "Podeu realitzar el pagament de l'import pendent de la reserva, <strong>{{amount}}</strong>",
             errors: "Si us plau, reviseu els errors",
-            paymentMethodNotSelected: "Si us plau, escolli el medi de pagament",
+            paymentMethodNotSelected: "Si us plau, seleccioneu la forma de pagament.",
           },
           myReservation: {
             cancelReservationConfirm: "Vol cancelar la reserva?",
@@ -1729,7 +1745,7 @@ define("commonTranslations", [], function () {
           chooseVehicle: {
             vehicleFound:
               "Hem trobat&nbsp;<strong>{{available}}</strong>&nbsp;vehicles disponibles",
-            vehicleNotFound: "Ho sentim. No em trobat cap vehicle disponible",
+            vehicleNotFound: "Ho sentim. No hem trobat cap vehicle disponible.",
           },
         },
         planning: {
@@ -1750,6 +1766,8 @@ define("commonTranslations", [], function () {
     de: {
       translation: {
         common: {
+          "processSuccess": "Vorgang erfolgreich abgeschlossen",
+          "processError": "Es tut uns leid. Während des Vorgangs ist ein Fehler aufgetreten.",
           countries: {
             ES: "Spanien",
             GB: "Vereinigtes K\u00f6nigreich",
@@ -2007,16 +2025,16 @@ define("commonTranslations", [], function () {
             CF: "Zentralafrikanische Republik",
             CY: "Zypern",
           },
-          days: "&nbsp;<u><b>{{count}}</b></u>&nbsp; tag",
-          days_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; tags",
-          hours: "&nbsp;<u><b>{{count}}</b></u>&nbsp; stunde",
-          hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; stunden",
-          minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minute",
-          minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minuten",
-          error: "Wir entschuldigen uns. Es ist ein Fehler aufgetreten",
+          days: "&nbsp;<u><b>{{count}}</b></u>&nbsp; Tag",
+          days_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; Tage",
+          hours: "&nbsp;<u><b>{{count}}</b></u>&nbsp; Stunde",
+          hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; Stunden",
+          minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; Minute",
+          minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; Minuten",
+          error: "Es tut uns leid. Während des Vorgangs ist ein Fehler aufgetreten.",
           welcomeConnectedUser:
-            "Willkommen <b>{{name}}</b>,Sie können mit Ihrer Reservierung fortfahren",
-          invalid_user_password: "Ungültiger Benutzer oder Passwort",
+            "Willkommen <b>{{name}}</b>, Sie können mit Ihrer Reservierung fortfahren.",
+          invalid_user_password: "Ungültiger Benutzername oder ungültiges Passwort",
           second_factor: {
             email_sent: "Wir haben einen Code an {{email}} gesendet. Er ist 10 Minuten gültig.",
             authenticator: "Geben Sie den Code Ihrer Authenticator-App (oder einen Wiederherstellungscode) ein.",
@@ -2035,9 +2053,9 @@ define("commonTranslations", [], function () {
           no_necessary_url_params:
             "Die URL enthält nicht die Informationen, die zur Durchführung des Prozesses erforderlich sind",
           required: "Erforderlich",
-          selectOption: "Wähle eine Option",
+          selectOption: "Option auswählen",
           duplicateTab:
-            "Sie können die Registerkarte im Reservierungsprozess nicht duplizieren. Gehen Sie bitte auf die Startseite und starten Sie den Vorgang erneut.",
+            "Sie können den Tab während des Reservierungsvorgangs nicht duplizieren. Bitte gehen Sie zur Startseite und starten Sie den Vorgang erneut.",
         },
         password_forgotten: {
           message:
@@ -2047,7 +2065,7 @@ define("commonTranslations", [], function () {
         },
         change_password: {
           message:
-            "Das Passwort wurde geändert. Sie können jetzt mit Ihrem Benutzernamen und Passwort zugreifen",
+            "Das Passwort wurde geändert. Sie können sich jetzt mit Ihrem Benutzernamen und Passwort anmelden.",
         },
         extra: {
           daily_amount: "{{oneUnitPrice}}/Tag",
@@ -2057,7 +2075,7 @@ define("commonTranslations", [], function () {
         },
         contact: {
           form_errors: "Das Formular enthält Fehler. Bitte überprüfen Sie sie",
-          validate_captcha: "Bitte validieren Sie Captcha",
+          validate_captcha: "Bitte bestätigen Sie das Captcha",
           validations: {
             nameRequired: "Name ist erforderlich",
             surnameRequired: "Nachname ist erforderlich",
@@ -2071,92 +2089,96 @@ define("commonTranslations", [], function () {
         },
         calendar_selector: {
           min_time:
-            "Die Abholung der vorherigen Reservierung erfolgt um {{time}} Uhr",
+            "Die Rückgabe der vorherigen Reservierung ist um {{time}} Uhr",
           max_time:
-            "Die Lieferung der nächsten Reservierung erfolgt um {{time}} Uhr",
+            "Die Übergabe der nächsten Reservierung ist um {{time}} Uhr",
           min_duration: "{{days}}d",
           busy: "Belegt",
           no_deliveries_collection:
-            "Day akzeptiert keine Lieferung oder Abholung",
+            "An diesem Tag sind keine Übergaben oder Rückgaben möglich",
           delivery_not_allowed:
-            "Eine Lieferung zum Termin ist nicht möglich.",
+            "Eine Übergabe an diesem Datum ist nicht möglich.",
           collection_not_allowed:
-            "Eine Rückgabe am Datum ist nicht möglich.",
+            "Eine Rückgabe an diesem Datum ist nicht möglich.",
         },
         selector: {
-          select: "Selektionär",
-          select_pickup_place: "Abholort auswählen",
+          select: "Auswählen",
+          select_pickup_place: "Übergabeort auswählen",
           select_return_place: "Rückgabeort auswählen",
           another_place: "Exakte Adresse",
           error_loading_data:
-            "Es tut uns leid. Beim Laden der Daten ist ein Fehler aufgetreten",
+            "Es tut uns leid. Beim Laden der Daten ist ein Fehler aufgetreten.",
           error_min_days: "Es tut uns leid, die Mindestanzahl an Tagen wird nicht erreicht. Bitte wählen Sie einen zusätzlichen Tag aus oder versuchen Sie, eine andere Rückgabezeit auszuwählen.",
           validations: {
-            pickupPlaceRequired: "Abholort erforderlich",
+            pickupPlaceRequired: "Übergabeort erforderlich",
             dateFromRequired: "Datum erforderlich",
-            timeFromRequired: "Erforderliche Zeit",
+            timeFromRequired: "Uhrzeit erforderlich",
             returnPlaceRequired: "Rückgabeort erforderlich",
             dateToRequired: "Datum erforderlich",
-            timeToRequired: "Erforderliche Zeit",
-            sameDayTimeToGreaterTimeFrom: "Muss größer als die Lieferung sein",
+            timeToRequired: "Uhrzeit erforderlich",
+            sameDayTimeToGreaterTimeFrom: "Muss später als die Übergabezeit sein",
             acceptAge:
               "Sie müssen bestätigen, dass Sie über {{years}} Jahre alt sind",
-            promotionCodeInvalid: "Ungültiger Promotion-Code",
-            durationLimit: "Die Dauer darf nicht größer als der Öffnungszeitraum sein"
+            promotionCodeInvalid: "Der Aktionscode ist nicht gültig",
+            durationLimit: "Sie können keine Dauer auswählen, die die Öffnungszeiten überschreitet"
           },
         },
         chooseProduct: {
           loadShoppingCart: {
-            error: "Entschuldigung Bei der Suche ist ein Fehler aufgetreten.",
+            error: "Es tut uns leid. Bei der Suche ist ein Fehler aufgetreten.",
           },
           selectProduct: {
             productNotSelected: "Bitte wählen Sie das Fahrzeug aus.",
             error:
-              "Entschuldigung Bei der Auswahl des Fahrzeugs ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Bei der Auswahl des Fahrzeugs ist ein Fehler aufgetreten.",
           },
           selectUnits: "Einheiten auswählen",
-          units: "{{count}} Einheiten",
-          units_plural: "{{count}} Einheit",
+          units: "{{count}} Einheit",
+          units_plural: "{{count}} Einheiten",
           max_duration: "Die maximale Dauer beträgt {{duration}}",
           min_duration: "Die Mindestdauer beträgt {{duration}}",
         },
         chooseExtras: {
           loadShoppingCart: {
             error:
-              "Entschuldigung Beim Laden der Informationen ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Laden der Informationen ist ein Fehler aufgetreten.",
           },
           selectExtra: {
             error:
-              "Entschuldigung Beim Aktualisieren des Extras ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Aktualisieren des Extras ist ein Fehler aufgetreten.",
           },
           deleteExtra: {
             error:
-              "Entschuldigung Beim Löschen des Extra ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Entfernen des Extras ist ein Fehler aufgetreten.",
           },
         },
         complete: {
           loadShoppingCart: {
             error:
-              "Entschuldigung Beim Laden der Informationen ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Laden der Informationen ist ein Fehler aufgetreten.",
           },
           selectExtra: {
             error:
-              "Entschuldigung Beim Aktualisieren des Extras ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Aktualisieren des Extras ist ein Fehler aufgetreten.",
           },
           deleteExtra: {
             error:
-              "Entschuldigung Beim Löschen des Extra ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Entfernen des Extras ist ein Fehler aufgetreten.",
           },
           promotionCode: {
             error:
-              "Wir entschuldigen uns. Beim Überprüfen des Aktionscodes ist ein Fehler aufgetreten",
+              "Es tut uns leid. Beim Überprüfen des Aktionscodes ist ein Fehler aufgetreten.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Privatperson",
+              "company": "Unternehmen"
+            },
             errors: "Das Formular enthält Fehler. Bitte überprüfen Sie sie",
             total_payment: "Zahlen {{amount}}",
             payment_button: "Zahlen {{amount}}",
             booking_amount:
-              "Um Ihre Reservierung zu bestätigen, wird Ihre Karte mit <strong>{{amount}}</strong> belastet.",
+              "Zur Bestätigung Ihrer Reservierung ist eine Zahlung von <strong>{{amount}}</strong> erforderlich.",
             select_country: "Land auswählen",
             validations: {
               fieldRequired: "Dieses Feld wird benötigt",
@@ -2177,24 +2199,24 @@ define("commonTranslations", [], function () {
               documentIdInvalidFormat: "Ungültige Dokumentnummer",
               drivingLicenseNumberInvalidFormat: "Ungültige Führerscheinnummer",
               driverDateOfBirthRequired: "Geburtsdatum des Pflichtfahrers",
-              numberOfAdultsRequired: "Anzahl der Personen ist obligatorisch",
+              numberOfAdultsRequired: "Die Anzahl der Personen ist erforderlich",
               conditionsReadRequired:
-                "Sie haben nicht markiert, dass Sie die Mietbedingungen gelesen haben",
+                "Bitte bestätigen Sie, dass Sie die Geschäftsbedingungen gelesen haben",
               privacyPolicyRequired:
                 "Bitte überprüfen Sie, ob Sie die Datenschutzbestimmungen gelesen haben",
-              selectPaymentMethod: "Bitte wählen Sie die Zahlungsart",
+              selectPaymentMethod: "Bitte wählen Sie die Zahlungsart aus",
               datePatternInvalid: "Ungültiges Datumsformat",
             },
           },
           createReservation: {
             error:
-              "Entschuldigung Beim Registrieren der Reservierung ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Erstellen der Reservierung ist ein Fehler aufgetreten.",
           },
         },
         summary: {
           loadReservation: {
             error:
-              "Entschuldigung Beim Laden der Reservierung ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Laden der Reservierung ist ein Fehler aufgetreten.",
           },
         },
         myReservation: {
@@ -2204,7 +2226,7 @@ define("commonTranslations", [], function () {
           select_type_document: "Wählen Sie den Dokumenttyp aus",
           loadReservation: {
             error:
-              "Entschuldigung Beim Laden der Reservierung ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Laden der Reservierung ist ein Fehler aufgetreten.",
           },
           pay: {
             total_payment: "Zahlen {{amount}}",
@@ -2212,9 +2234,9 @@ define("commonTranslations", [], function () {
             paymentMethodRequired: "Bitte wählen Sie die Zahlungsart.",
             depositPaymentMethodRequired: "Bitte wählen Sie die Zahlungsart.",
             booking_amount:
-              "Um Ihre Reservierung zu bestätigen, wird Ihre Karte mit <strong>{{amount}}</strong> belastet.",
+              "Zur Bestätigung Ihrer Reservierung ist eine Zahlung von <strong>{{amount}}</strong> erforderlich.",
             pending_amount:
-              "Die Zahlung des ausstehenden Betrags von <strong>{{amount}}</strong> ist zulässig",
+              "Die Zahlung des ausstehenden Betrags <strong>{{amount}}</strong> ist optional",
           },
           deposit: {
             total_deposit: "Gesamte Kaution: {{amount}}",
@@ -2223,7 +2245,7 @@ define("commonTranslations", [], function () {
           updateReservation: {
             success: "Reservierung erfolgreich aktualisiert",
             error:
-              "Wir entschuldigen uns. Beim Aktualisieren der Reservierung ist ein Fehler aufgetreten",
+              "Es tut uns leid. Beim Aktualisieren der Reservierung ist ein Fehler aufgetreten.",
           },
           validations: {
             privacyPolicyRequired: "Sie haben nicht markiert, dass Sie die Datenschutzerklärung gelesen haben"
@@ -2248,34 +2270,34 @@ define("commonTranslations", [], function () {
           }          
         },
         selectorWizard: {
-          pickupPlace: "Sammelpunkt",
-          dateFrom: "Abholtermin",
-          timeFrom: "Sammelzeit",
+          pickupPlace: "Übergabepunkt",
+          dateFrom: "Übergabedatum",
+          timeFrom: "Übergabezeit",
           returnPlace: "Rückgabepunkt",
-          dateTo: "Rückflugdatum",
-          timeTo: "Zeit zurück drehen",
+          dateTo: "Rückgabedatum",
+          timeTo: "Rückgabezeit",
           age: "Alter"
         },
         activities: {
           common: {
             errorLoadingData:
-              "Wir entschuldigen uns. Beim Laden der Informationen ist ein Fehler aufgetreten",
+              "Es tut uns leid. Beim Laden der Informationen ist ein Fehler aufgetreten.",
             errorUpdatingData:
-              "Wir entschuldigen uns. Beim Aktualisieren der Daten ist ein Fehler aufgetreten",
+              "Es tut uns leid. Beim Aktualisieren der Informationen ist ein Fehler aufgetreten.",
             dataUpdateOk: "Daten erfolgreich aktualisiert",
           },
           calendarWidget: {
             selectTickets: "Sie haben keine Tickets ausgewählt",
             fullPlaces: "Volle Kapazität",
             fewPlacesWarning: "Letzte Plätze",
-            fewNoPlacesWarning: "Letzte Stunden",
+            fewNoPlacesWarning: "Letzte Plätze",
           },
           multipleDates: {
             selectDate: "Bitte wählen Sie das Datum",
           },
           checkout: {
             errorCreatingOrder:
-              "Entschuldigung Beim Registrieren der Reservierung ist ein Fehler aufgetreten.",
+              "Es tut uns leid. Beim Erstellen der Bestellung ist ein Fehler aufgetreten.",
             errors: "Das Formular enthält Fehler. Bitte überprüfen Sie sie",
             validations: {
               customerNameRequired: "Obligatorischer Kundenname",
@@ -2299,9 +2321,9 @@ define("commonTranslations", [], function () {
             total_payment: "Zahlen {{amount}}",
             payment_button: "Zahlen {{amount}}",
             deposit_amount:
-              "Um Ihre Reservierung zu bestätigen, wird Ihre Karte mit <strong>{{amount}}</strong> belastet.",
+              "Zur Bestätigung Ihrer Reservierung ist eine Zahlung von <strong>{{amount}}</strong> erforderlich.",
             pending_amount:
-              "Die Zahlung des ausstehenden Betrags von <strong>{{amount}}</strong> ist zulässig",
+              "Die Zahlung des ausstehenden Betrags <strong>{{amount}}</strong> ist zulässig",
             errors: "Das Formular enthält Fehler. Bitte überprüfen Sie sie",
             paymentMethodNotSelected: "Bitte wählen Sie die Zahlungsart",
           },
@@ -2317,7 +2339,7 @@ define("commonTranslations", [], function () {
             vehicleFound:
               "<strong>{{available}}</strong>&nbsp;verfügbare Fahrzeuge gefunden",
             vehicleNotFound:
-              "Es tut uns leid. Nicht verfügbare Fahrzeuge gefunden",
+              "Es tut uns leid. Für diese Daten wurden keine verfügbaren Fahrzeuge gefunden.",
           },
         },
         planning: {
@@ -2330,7 +2352,7 @@ define("commonTranslations", [], function () {
         shiftPicker: {
           no_data_found: "Keine Daten gefunden",
           generic_error: "Leider ist ein Fehler aufgetreten.",
-          turn_not_available: "Dieser Zug ist nicht verfügbar.",
+          turn_not_available: "Dieser Termin ist nicht verfügbar.",
           min_max_units_error: "Die Mindestanzahl an Einheiten überschreitet das Maximum."
         }
       },
@@ -2338,6 +2360,8 @@ define("commonTranslations", [], function () {
     fr: {
       translation: {
         common: {
+          "processSuccess": "Processus terminé avec succès",
+          "processError": "Nous sommes désolés. Une erreur s'est produite pendant le processus.",
           countries: {
             ES: "Espagne",
             GB: "Royaume-Uni",
@@ -2601,10 +2625,10 @@ define("commonTranslations", [], function () {
           hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; heures",
           minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minute",
           minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minutes",
-          error: "Nous sommes désolés. Il y a eu une erreur dans le processus",
+          error: "Nous sommes désolés. Une erreur s'est produite pendant le processus.",
           welcomeConnectedUser:
-            "Bienvenue <b>{{name}}</b>, vous pouvez procéder à votre réservation",
-          invalid_user_password: "Utilisateur ou mot de passe invalide",
+            "Bienvenue <b>{{name}}</b>, vous pouvez poursuivre votre réservation.",
+          invalid_user_password: "Nom d'utilisateur ou mot de passe invalide",
           second_factor: {
             email_sent: "Nous avons envoyé un code à {{email}}. Il est valable 10 minutes.",
             authenticator: "Saisissez le code de votre application d'authentification (ou un code de récupération).",
@@ -2625,7 +2649,7 @@ define("commonTranslations", [], function () {
           required: "Obligatoire",
           selectOption: "Sélectionner une option",
           duplicateTab:
-            "Vous ne pouvez pas dupliquer l'onglet dans le processus de réservation. Veuillez vous rendre sur la page d'accueil et recommencer le processus.",
+            "Vous ne pouvez pas dupliquer l'onglet pendant le processus de réservation. Veuillez revenir à la page d'accueil et recommencer le processus.",
         },
         password_forgotten: {
           message:
@@ -2635,7 +2659,7 @@ define("commonTranslations", [], function () {
         },
         change_password: {
           message:
-            "Le mot de passe a été changé. Vous pouvez maintenant accéder avec votre nom d'utilisateur et votre mot de passe",
+            "Le mot de passe a été modifié. Vous pouvez maintenant vous connecter avec votre nom d'utilisateur et votre mot de passe.",
         },
         extra: {
           daily_amount: "{{oneUnitPrice}}/jour",
@@ -2647,7 +2671,7 @@ define("commonTranslations", [], function () {
           form_errors: "Veuillez vérifier les champs marqués en rouge",
           validate_captcha: "Veuillez valider le captcha",
           validations: {
-            nameRequired: "Champ obligatoire",
+            nameRequired: "Le nom est obligatoire",
             surnameRequired: "Champ obligatoire",
             emailRequired: "Champ obligatoire",
             phoneNumberRequired: "Champ obligatoire",
@@ -2658,51 +2682,51 @@ define("commonTranslations", [], function () {
           error_sending_message: "Erreur lors de l'envoi du message",
         },
         calendar_selector: {
-          min_time: "La collecte de la réservation précédente est à {{time}}",
+          min_time: "Le retour de la réservation précédente est à {{time}}",
           max_time: "La livraison de la prochaine réservation est à {{time}}",
           min_duration: "{{days}}d",
           busy: "Occupé",
           no_deliveries_collection:
-            "Day n'accepte pas la livraison ou la collecte",
+            "Ce jour n'accepte pas les livraisons ni les retours",
           delivery_not_allowed:
-            "Il n'est pas possible de livrer à la date.",
+            "Il n'est pas possible de livrer à cette date.",
           collection_not_allowed:
-            "Il n'est pas possible de revenir à la date.",
+            "Il n'est pas possible de retourner à cette date.",
         },
         selector: {
-          select: "Sélectionnez",
-          select_pickup_place: "Sélectionnez un lieu de prise en charge",
+          select: "Sélectionner",
+          select_pickup_place: "Sélectionnez le lieu de livraison",
           select_return_place: "Sélectionnez le lieu de retour",
           another_place: "Adresse exacte",
           error_loading_data:
-            "Nous sommes désolés. Une erreur s'est produite lors du chargement des données",
-          error_min_days: "Nous sommes désolés, le nombre minimum de jours n'est pas respecté. Veuillez sélectionner un jour supplémentaire ou essayez de sélectionner une autre heure de retour.",
+            "Nous sommes désolés. Une erreur s'est produite lors du chargement des données.",
+          error_min_days: "Nous sommes désolés, le nombre minimum de jours n'est pas respecté. Veuillez sélectionner un jour supplémentaire ou essayer une autre heure de retour.",
           validations: {
-            pickupPlaceRequired: "Champ obligatoire",
+            pickupPlaceRequired: "Le lieu de livraison est obligatoire",
             dateFromRequired: "Champ obligatoire",
             timeFromRequired: "Champ obligatoire",
             returnPlaceRequired: "Champ obligatoire",
             dateToRequired: "Champ obligatoire",
             timeToRequired: "Champ obligatoire",
             sameDayTimeToGreaterTimeFrom:
-              "Doit être postérieur au heure de livraison",
+              "Doit être postérieur à l'heure de livraison",
             acceptAge:
               "Vous devez confirmer que vous avez plus de {{years}} ans",
             promotionCodeInvalid: "Le code promotionnel n'est pas valide",
-            durationLimit: "La durée ne peut pas dépasser l'horaire d'ouverture"
+            durationLimit: "Vous ne pouvez pas sélectionner une durée qui dépasse les horaires d'ouverture"
           },
         },
         chooseProduct: {
           loadShoppingCart: {
             error:
-              "Nous sommes désolés. Une erreur s'est produite lors de la recherche",
+              "Nous sommes désolés. Une erreur s'est produite lors de la recherche.",
           },
           selectProduct: {
             productNotSelected: "Veuillez sélectionner le véhicule.",
             error:
-              "Nous sommes désolés. Une erreur s'est produite lors de la sélection du véhicule",
+              "Nous sommes désolés. Une erreur s'est produite lors de la sélection du véhicule.",
           },
-          selectUnits: "Sélectionnez les unités",
+          selectUnits: "Sélectionner les unités",
           units: "{{count}} unité",
           units_plural: "{{count}} unités",
           max_duration: "La durée maximale est de {{duration}}",
@@ -2711,7 +2735,7 @@ define("commonTranslations", [], function () {
         chooseExtras: {
           loadShoppingCart: {
             error:
-              "Nous sommes désolés. Une erreur s'est produite lors du chargement des données.",
+              "Nous sommes désolés. Une erreur s'est produite lors du chargement des informations.",
           },
           selectExtra: {
             error:
@@ -2725,7 +2749,7 @@ define("commonTranslations", [], function () {
         complete: {
           loadShoppingCart: {
             error:
-              "Nous sommes désolés. Une erreur s'est produite lors du chargement des données.",
+              "Nous sommes désolés. Une erreur s'est produite lors du chargement des informations.",
           },
           selectExtra: {
             error:
@@ -2737,20 +2761,24 @@ define("commonTranslations", [], function () {
           },
           promotionCode: {
             error:
-              "Nous sommes désolés. Une erreur s'est produite lors de la vérification du code promotionnel",
+              "Nous sommes désolés. Une erreur s'est produite lors de la vérification du code promotionnel.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Particulier",
+              "company": "Société"
+            },
             select_country: "Choisissez le pays",
-            errors: "Veuillez vérifier les champs marqués en rouge",
+            errors: "Veuillez vérifier les erreurs dans le formulaire de réservation.",
             total_payment: "Payer {{amount}}",
             payment_button: "Payer {{amount}}",
             booking_amount:
-              "Pour confirmer votre réservation un paiement de <strong>{{amount}}</strong> est demandé",
+              "Pour confirmer votre réservation, un paiement de <strong>{{amount}}</strong> est requis.",
             validations: {
               fieldRequired: "Champ obligatoire",
               invalidValue: "La valeur est invalide",
               passwordCheck:
-                "Le mot de passe doit contenir une lettre majuscule, une lettre minuscule, un chiffre et un symbole ",
+                "Le mot de passe doit contenir une lettre majuscule, une lettre minuscule, un chiffre et un symbole",
               minLength: "Minimum {{minlength}} caractères",
               customerNameRequired: "Champ obligatoire",
               customerSurnameRequired: "Champ obligatoire",
@@ -2765,7 +2793,7 @@ define("commonTranslations", [], function () {
               documentIdInvalidFormat: "Numéro de document invalide",
               drivingLicenseNumberInvalidFormat: "Numéro de permis de conduire invalide",
               driverDateOfBirthRequired: "Champ obligatoire",
-              numberOfAdultsRequired: "Champ obligatoire",
+              numberOfAdultsRequired: "Le nombre de personnes est obligatoire",
               conditionsReadRequired:
                 "Veuillez vérifier que vous avez lu les termes et conditions",
               privacyPolicyRequired:
@@ -2786,7 +2814,7 @@ define("commonTranslations", [], function () {
           },
         },
         myReservation: {
-          confirmDriverIsCustomer: "Êtes-vous sûr de vouloir effectuer le changement ? Examinez le formulaire une fois confirmé. Ce changement peut affecter les valeurs de certaines informations.",
+          confirmDriverIsCustomer: "Êtes-vous sûr de vouloir effectuer ce changement ? Vérifiez le formulaire une fois confirmé. Ce changement peut affecter les valeurs de certaines informations.",
           select_country: "Choisissez le pays",
           select_nationality: "Sélectionnez la nationalité",
           select_type_document: "Sélectionnez le type de document",
@@ -2800,18 +2828,18 @@ define("commonTranslations", [], function () {
             paymentMethodRequired: "Veuillez sélectionner le mode de paiement.",
             depositPaymentMethodRequired: "Veuillez sélectionner le mode de paiement.",
             booking_amount:
-              "Pour confirmer votre réservation un paiement de <strong>{{amount}}</strong> est demandé",
+              "Pour confirmer votre réservation, un paiement de <strong>{{amount}}</strong> est requis.",
             pending_amount:
-              "Le paiement du montant en attente <strong>{{amount}}</strong> est autorisé",
+              "Le paiement du montant restant <strong>{{amount}}</strong> est possible",
           },
           deposit: {
-            total_deposit: "Total dépôt: {{amount}}",
+            total_deposit: "Dépôt total : {{amount}}",
             deposit_button: "Payer le dépôt {{amount}}",
           },
           updateReservation: {
             success: "Réservation mise à jour avec succès",
             error:
-              "Nous sommes désolés. Une erreur s'est produite lors de la mise à jour de la réservation",
+              "Nous sommes désolés. Une erreur s'est produite lors de la mise à jour de la réservation.",
           },
           validations: {
             privacyPolicyRequired: "Vous n'avez pas marqué que vous avez lu la politique de confidentialité"
@@ -2847,23 +2875,23 @@ define("commonTranslations", [], function () {
         activities: {
           common: {
             errorLoadingData:
-              "Nous sommes désolés. Une erreur s'est produite lors du chargement des informations",
+              "Nous sommes désolés. Une erreur s'est produite lors du chargement des informations.",
             errorUpdatingData:
-              "Nous sommes désolés. Une erreur s'est produite lors de la mise à jour des données",
+              "Nous sommes désolés. Une erreur s'est produite lors de la mise à jour des informations.",
             dataUpdateOk: "Les données ont été mises à jour avec succès",
           },
           calendarWidget: {
             selectTickets: "Vous n'avez sélectionné aucun billet",
             fullPlaces: "Pleine capacité",
             fewPlacesWarning: "Dernières places",
-            fewNoPlacesWarning: "Dernières heures",
+            fewNoPlacesWarning: "Dernières places",
           },
           multipleDates: {
             selectDate: "Veuillez sélectionner la date",
           },
           checkout: {
             errorCreatingOrder:
-              "Nous sommes désolés. Une erreur s'est produite lors de la mise à jour de la réservation",
+              "Nous sommes désolés. Une erreur s'est produite lors de la création de la commande.",
             errors: "Veuillez vérifier les champs marqués en rouge",
             validations: {
               customerNameRequired: "Champ obligatoire",
@@ -2887,9 +2915,9 @@ define("commonTranslations", [], function () {
             total_payment: "Payer {{amount}}",
             payment_button: "Payer {{amount}}",
             deposit_amount:
-              "Pour confirmer votre réservation un paiement de <strong>{{amount}}</strong> est demandé",
+              "Pour confirmer votre réservation, un paiement de <strong>{{amount}}</strong> est requis.",
             pending_amount:
-              "Le paiement du montant en attente <strong>{{amount}}</strong> est autorisé",
+              "Le paiement du montant restant <strong>{{amount}}</strong> est autorisé",
             errors: "Veuillez vérifier les champs marqués en rouge",
             paymentMethodNotSelected:
               "Veuillez sélectionner le mode de paiement",
@@ -2905,19 +2933,21 @@ define("commonTranslations", [], function () {
             vehicleFound:
               "<strong>{{available}}</strong>&nbsp;véhicules disponibles trouvés",
             vehicleNotFound:
-              "Nous sommes désolés. Véhicules non disponibles trouvés",
+              "Nous sommes désolés. Aucun véhicule disponible n'a été trouvé pour ces dates.",
           },
         },
         planning: {
+          "generic_error": "Désolé, une erreur s'est produite.",
           api_conexion_error: "Désolé, une erreur de connexion s'est produite",
           no_schedules_found: "Aucun horaire trouvé",
           no_resources_found: "Aucune ressource trouvée",
           no_data_found: "Aucune donnée trouvée",
         },
         shiftPicker: {
+          "generic_error": "Désolé, une erreur s'est produite.",
           no_resources_found: "Aucune ressource trouvée",
           no_data_found: "Aucune donnée trouvée",
-          turn_not_available: "Ce tour n'est pas disponible.",
+          turn_not_available: "Ce créneau n'est pas disponible.",
           min_max_units_error: "Le nombre minimum d'unités dépasse le maximum."
         }
       },
@@ -2925,6 +2955,8 @@ define("commonTranslations", [], function () {
     it: {
       translation: {
         common: {
+          "processSuccess": "Processo completato con successo",
+          "processError": "Siamo spiacenti. Si è verificato un errore durante il processo.",
           countries: {
             ES: "Spagna",
             GB: "Regno Unito",
@@ -3188,10 +3220,10 @@ define("commonTranslations", [], function () {
           hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; ore",
           minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minuto",
           minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; minuti",
-          error: "Siamo spiacenti. Si è verificato un errore nel processo",
+          error: "Siamo spiacenti. Si è verificato un errore durante il processo.",
           welcomeConnectedUser:
-            "Benvenuto <b>{{name}}</b>, puoi procedere con la prenotazione",
-          invalid_user_password: "Utente o password non validi",
+            "Benvenuto <b>{{name}}</b>, puoi procedere con la prenotazione.",
+          invalid_user_password: "Nome utente o password non validi",
           second_factor: {
             email_sent: "Ti abbiamo inviato un codice a {{email}}. È valido per 10 minuti.",
             authenticator: "Inserisci il codice della tua app di autenticazione (o un codice di recupero).",
@@ -3212,7 +3244,7 @@ define("commonTranslations", [], function () {
           required: "Richiesto",
           selectOption: "Seleziona un'opzione",
           duplicateTab:
-            "Non è possibile duplicare la scheda nel processo di prenotazione. Si prega di andare alla home page e ricominciare il processo.",
+            "Non puoi duplicare la scheda durante il processo di prenotazione. Vai alla home page e ricomincia il processo.",
         },
         password_forgotten: {
           message:
@@ -3222,7 +3254,7 @@ define("commonTranslations", [], function () {
         },
         change_password: {
           message:
-            "La password è stata modificata. Ora puoi accedere con il tuo nome utente e password",
+            "La password è stata modificata. Ora puoi accedere con il tuo nome utente e la tua password.",
         },
         extra: {
           daily_amount: "{{oneUnitPrice}}/giorno",
@@ -3232,13 +3264,13 @@ define("commonTranslations", [], function () {
         },
         contact: {
           form_errors: "Per favore, controlla gli errori",
-          validate_captcha: "Per favore, convalida il captcha",
+          validate_captcha: "Convalida il captcha",
           validations: {
             nameRequired: "Il nome è obbligatorio",
             surnameRequired: "Il cognome è obbligatorio",
-            emailRequired: "L'email è richiesta",
-            phoneNumberRequired: "Il numero di telefono è richiesto",
-            commentsRequired: "Il messaggio è richiesto",
+            emailRequired: "L'email è obbligatoria",
+            phoneNumberRequired: "Il numero di telefono è obbligatorio",
+            commentsRequired: "Il messaggio è obbligatorio",
             privacyPolicyRequired: "Non hai segnalato di aver letto l'informativa sulla privacy"
           },
           message_sent_successfully: "Messaggio inviato con successo",
@@ -3246,46 +3278,46 @@ define("commonTranslations", [], function () {
         },
         calendar_selector: {
           min_time:
-            "La raccolta della prenotazione precedente è alle  {{time}}",
+            "La restituzione della prenotazione precedente è alle {{time}}",
           max_time: "La consegna della prossima prenotazione è alle {{time}}",
           min_duration: "{{days}}d",
           busy: "Occupato",
-          no_deliveries_collection: "Day non accetta consegna o ritiro",
+          no_deliveries_collection: "Questo giorno non accetta consegne né restituzioni",
           delivery_not_allowed:
-            "Non è possibile consegnare in data.",
+            "Non è possibile effettuare la consegna in questa data.",
           collection_not_allowed:
-            "Non è possibile restituire la data.",
+            "Non è possibile effettuare la restituzione in questa data.",
         },
         selector: {
           select: "Seleziona",
-          select_pickup_place: "Seleziona il luogo di ritiro",
-          select_return_place: "Seleziona luogo di ritorno",
+          select_pickup_place: "Seleziona il luogo di consegna",
+          select_return_place: "Seleziona il luogo di restituzione",
           another_place: "Indirizzo esatto",
           error_loading_data:
-            "Ci dispiace. Si è verificato un errore durante il caricamento dei dati",
-          error_min_days: "Siamo spiacenti, non è stato raggiunto il numero minimo di giorni. Seleziona un giorno in più o prova a selezionare un altro orario di ritorno.",
+            "Siamo spiacenti. Si è verificato un errore durante il caricamento dei dati.",
+          error_min_days: "Siamo spiacenti, non viene raggiunto il numero minimo di giorni. Seleziona un giorno in più o prova a selezionare un altro orario di restituzione.",
           validations: {
-            pickupPlaceRequired: "Luogo di ritiro richiesto",
+            pickupPlaceRequired: "Luogo di consegna obbligatorio",
             dateFromRequired: "Data richiesta",
-            timeFromRequired: "Tempo richiesto",
-            returnPlaceRequired: "Luogo di ritorno richiesto",
+            timeFromRequired: "Ora obbligatoria",
+            returnPlaceRequired: "Luogo di restituzione obbligatorio",
             dateToRequired: "Data richiesta",
-            timeToRequired: "Tempo richiesto",
-            sameDayTimeToGreaterTimeFrom: "Deve essere maggiore della consegna",
+            timeToRequired: "Ora obbligatoria",
+            sameDayTimeToGreaterTimeFrom: "Deve essere successivo all'orario di consegna",
             acceptAge: "Devi confermare di avere più di {{years}} anni",
-            promotionCodeInvalid: "Codice promozione non valido",
-            durationLimit: "La durata non può essere maggiore dell'orario di apertura"
+            promotionCodeInvalid: "Il codice promozionale non è valido",
+            durationLimit: "Non puoi selezionare una durata che superi l'orario di apertura"
           },
         },
         chooseProduct: {
           loadShoppingCart: {
             error:
-              "Scusi. Si è verificato un errore durante lesecuzione della ricerca.",
+              "Siamo spiacenti. Si è verificato un errore durante l'esecuzione della ricerca.",
           },
           selectProduct: {
             productNotSelected: "Seleziona il veicolo.",
             error:
-              "Scusi. Si è verificato un errore durante la selezione del veicolo.",
+              "Siamo spiacenti. Si è verificato un errore durante la selezione del veicolo.",
           },
           selectUnits: "Seleziona unità",
           units: "{{count}} unità",
@@ -3296,40 +3328,45 @@ define("commonTranslations", [], function () {
         chooseExtras: {
           loadShoppingCart: {
             error:
-              "Scusi. Si è verificato un errore durante il caricamento delle informazioni.",
+              "Siamo spiacenti. Si è verificato un errore durante il caricamento delle informazioni.",
           },
           selectExtra: {
             error:
-              "Scusi. Si è verificato un errore durante laggiornamento del supplemento.",
+              "Siamo spiacenti. Si è verificato un errore durante l'aggiornamento del supplemento.",
           },
           deleteExtra: {
             error:
-              "Scusi. Si è verificato un errore durante leliminazione del supplemento.",
+              "Siamo spiacenti. Si è verificato un errore durante l'eliminazione del supplemento.",
           },
         },
         complete: {
           loadShoppingCart: {
             error:
-              "Scusi. Si è verificato un errore durante il caricamento delle informazioni.",
+              "Siamo spiacenti. Si è verificato un errore durante il caricamento delle informazioni.",
           },
           selectExtra: {
             error:
-              "Scusi. Si è verificato un errore durante laggiornamento del supplemento.",
+              "Siamo spiacenti. Si è verificato un errore durante l'aggiornamento del supplemento.",
           },
           deleteExtra: {
             error:
-              "Scusi. Si è verificato un errore durante leliminazione del supplemento.",
+              "Siamo spiacenti. Si è verificato un errore durante l'eliminazione del supplemento.",
           },
           promotionCode: {
+            "error": "Siamo spiacenti. Si è verificato un errore durante la verifica del codice promozionale.",
             invalid:
               "Scusi. Si è verificato un errore durante il controllo del codice promozione",
           },
           reservationForm: {
-            errors: "Il modulo contiene errori. Per favore, controllali",
+            "customerType": {
+              "individual": "Privato",
+              "company": "Azienda"
+            },
+            errors: "Controlla gli errori nel modulo di prenotazione.",
             total_payment: "Paga {{amount}}",
             payment_button: "Paga {{amount}}",
             booking_amount:
-              "Per confermare la prenotazione verrà addebitato un importo di <strong>{{amount}} </strong> sulla tua carta.",
+              "Per confermare la prenotazione è richiesto un pagamento di <strong>{{amount}}</strong>.",
             select_country: "Seleziona il paese",
             validations: {
               fieldRequired: "Questo campo è obbligatorio",
@@ -3361,36 +3398,36 @@ define("commonTranslations", [], function () {
               countryRequired: "Paese obbligatorio",
               zipRequired: "Codice postale obbligatorio",
               conditionsReadRequired:
-                "Non hai verificato di aver letto le condizioni",
+                "Conferma di aver letto le condizioni",
               privacyPolicyRequired:
-                "Non hai verificato di aver letto l'informativa sulla privacy",
+                "Conferma di aver letto l'informativa sulla privacy",
               acceptAgeRequired: "Non hai indicato di avere più di 21 anni",
               acceptExperienceRequired:
                 "Non ha segnato di avere più di 1 anno di esperienza nella guida di motocicli",
               selectPaymentMethod:
-                "Per favore, seleziona il metodo di pagamento",
+                "Seleziona il metodo di pagamento",
               datePatternInvalid: "Formato data non valido",
             },
           },
           createReservation: {
             error:
-              "Scusi. Si è verificato un errore durante la registrazione della prenotazione.",
+              "Siamo spiacenti. Si è verificato un errore durante la registrazione della prenotazione.",
           },
         },
         summary: {
           loadReservation: {
             error:
-              "Scusi. Si è verificato un errore durante il caricamento della prenotazione.",
+              "Siamo spiacenti. Si è verificato un errore durante il caricamento della prenotazione.",
           },
         },
         myReservation: {
-          confirmDriverIsCustomer: "Sei sicuro di voler apportare la modifica? Rivedere il modulo una volta confermato. Questa modifica potrebbe influenzare i valori di alcune informazioni.",
+          confirmDriverIsCustomer: "Sei sicuro di voler apportare la modifica? Controlla il modulo dopo la conferma. Questa modifica potrebbe influire sui valori di alcune informazioni.",
           select_country: "Seleziona il paese",
           select_nationality: "Seleziona la nazionalità",
           select_type_document: "Seleziona il tipo di documento",
           loadReservation: {
             error:
-              "Scusi. Si è verificato un errore durante il caricamento della prenotazione.",
+              "Siamo spiacenti. Si è verificato un errore durante il caricamento della prenotazione.",
           },
           pay: {
             total_payment: "Paga {{amount}}",
@@ -3398,9 +3435,9 @@ define("commonTranslations", [], function () {
             paymentMethodRequired: "Seleziona il metodo di pagamento.",
             depositPaymentMethodRequired: "Seleziona il metodo di pagamento.",
             booking_amount:
-              "Per confermare la prenotazione verrà addebitato un importo di <strong>{{amount}} </strong> sulla tua carta.",
+              "Per confermare la prenotazione è richiesto un pagamento di <strong>{{amount}}</strong>.",
             pending_amount:
-              "Il pagamento dell'importo in sospeso <strong>{{amount}}</strong> è consentito",
+              "È possibile pagare l'importo in sospeso <strong>{{amount}}</strong>",
           },
           deposit: {
             total_deposit: "Deposito totale: {{amount}}",
@@ -3409,7 +3446,7 @@ define("commonTranslations", [], function () {
           updateReservation: {
             success: "Prenotazione aggiornata correttamente",
             error:
-              "Siamo spiacenti. Si è verificato un errore durante l'aggiornamento della prenotazione",
+              "Siamo spiacenti. Si è verificato un errore durante l'aggiornamento della prenotazione.",
           },
           validations: {
             privacyPolicyRequired: "Non hai segnalato di aver letto l'informativa sulla privacy"
@@ -3434,34 +3471,34 @@ define("commonTranslations", [], function () {
           }          
         },
         selectorWizard: {
-          pickupPlace: "Punto di raccolta",
-          dateFrom: "Data di raccolta",
-          timeFrom: "Tempo di raccolta",
-          returnPlace: "Punto di ritorno",
-          dateTo: "Data di ritorno",
-          timeTo: "Tempo di ritorno",
+          pickupPlace: "Punto di consegna",
+          dateFrom: "Data di consegna",
+          timeFrom: "Orario di consegna",
+          returnPlace: "Punto di restituzione",
+          dateTo: "Data di restituzione",
+          timeTo: "Orario di restituzione",
           age: "Età"
         },
         activities: {
           common: {
             errorLoadingData:
-              "Scusi. Si è verificato un errore durante il caricamento delle informazioni",
+              "Siamo spiacenti. Si è verificato un errore durante il caricamento delle informazioni.",
             errorUpdatingData:
-              "Scusi. Si è verificato un errore durante l'aggiornamento dei dati",
+              "Siamo spiacenti. Si è verificato un errore durante l'aggiornamento delle informazioni.",
             dataUpdateOk: "Dati aggiornati correttamente",
           },
           calendarWidget: {
             selectTickets: "Non hai selezionato alcun biglietto",
             fullPlaces: "Piena capacità",
             fewPlacesWarning: "Ultimi posti",
-            fewNoPlacesWarning: "Ultimi ore",
+            fewNoPlacesWarning: "Ultimi posti",
           },
           multipleDates: {
             selectDate: "Seleziona la data",
           },
           checkout: {
             errorCreatingOrder:
-              "Scusi. Si è verificato un errore durante la registrazione della prenotazione.",
+              "Siamo spiacenti. Si è verificato un errore durante la creazione dell'ordine.",
             errors: "Il modulo contiene errori. Per favore, controllali",
             validations: {
               customerNameRequired: "Nome cliente obbligatorio",
@@ -3487,12 +3524,12 @@ define("commonTranslations", [], function () {
             total_payment: "Paga {{amount}}",
             payment_button: "Paga {{amount}}",
             deposit_amount:
-              "Per confermare la prenotazione verrà addebitato un importo di <strong>{{amount}} </strong> sulla tua carta.",
+              "Per confermare la prenotazione è richiesto un pagamento di <strong>{{amount}}</strong>.",
             pending_amount:
               "Il pagamento dell'importo in sospeso <strong>{{amount}}</strong> è consentito",
             errors: "Il modulo contiene errori. Per favore, controllali",
             paymentMethodNotSelected:
-              "Per favore, seleziona il metodo di pagamento",
+              "Seleziona il metodo di pagamento.",
           },
           myReservation: {
             cancelReservationConfirm: "Vuoi cancellare la prenotazione?",
@@ -3504,7 +3541,7 @@ define("commonTranslations", [], function () {
           chooseVehicle: {
             vehicleFound:
               "<strong>{{available}}</strong>&nbsp;veicoli disponibili trovati",
-            vehicleNotFound: "Siamo spiacenti. Veicoli non disponibili trovati",
+            vehicleNotFound: "Siamo spiacenti. Non sono stati trovati veicoli disponibili per quelle date.",
           },
         },
         planning: {
@@ -3525,6 +3562,8 @@ define("commonTranslations", [], function () {
     ru: {
       translation: {
         common: {
+          "processSuccess": "Процесс успешно завершен",
+          "processError": "К сожалению, в процессе произошла ошибка.",
           countries: {
             ES: "Испания",
             GB: "Великобритания",
@@ -3782,16 +3821,16 @@ define("commonTranslations", [], function () {
             ZM: "Замбия",
             ZW: "Зимбабве",
           },   
-          days: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  день",
-          days_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  дней",
-          hours: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  час",
-          hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  часы",
-          minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  минута",
-          minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp;  минут",
-          error: "Мы сожалеем. Произошла ошибка в процессе",
+          days: "&nbsp;<u><b>{{count}}</b></u>&nbsp; день",
+          days_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; дней",
+          hours: "&nbsp;<u><b>{{count}}</b></u>&nbsp; час",
+          hours_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; часов",
+          minutes: "&nbsp;<u><b>{{count}}</b></u>&nbsp; минута",
+          minutes_plural: "&nbsp;<u><b>{{count}}</b></u>&nbsp; минут",
+          error: "К сожалению, в процессе произошла ошибка.",
           welcomeConnectedUser:
-            "Добро пожаловать, <b> {{name}} </b>, вы можете продолжить бронирование",
-          invalid_user_password: "Неверный пользователь или пароль",
+            "Добро пожаловать, <b>{{name}}</b>. Вы можете продолжить бронирование.",
+          invalid_user_password: "Неверное имя пользователя или пароль",
           second_factor: {
             email_sent: "Мы отправили код на {{email}}. Он действителен 10 минут.",
             authenticator: "Введите код из приложения-аутентификатора (или код восстановления).",
@@ -3809,10 +3848,10 @@ define("commonTranslations", [], function () {
           },
           no_necessary_url_params:
             "URL-адрес не содержит информации, необходимой для выполнения процесса.",
-          required: "обязательный",
+          required: "Обязательно",
           selectOption: "Выберите вариант",
           duplicateTab:
-            "Вы не можете дублировать вкладку в процессе бронирования. Перейдите на главную страницу и повторите процесс.",
+            "Нельзя дублировать вкладку во время процесса бронирования. Перейдите на главную страницу и начните процесс заново.",
         },
         password_forgotten: {
           message:
@@ -3822,7 +3861,7 @@ define("commonTranslations", [], function () {
         },
         change_password: {
           message:
-            "Пароль был изменен. Теперь вы можете получить доступ со своим именем пользователя и паролем",
+            "Пароль был изменен. Теперь вы можете войти, используя свое имя пользователя и пароль.",
         },
         extra: {
           daily_amount: "{{oneUnitPrice}} в день",
@@ -3846,24 +3885,24 @@ define("commonTranslations", [], function () {
         },
         calendar_selector: {
           min_time:
-            "Сбор предыдущего бронирования находится по адресу {{time}}",
-          max_time: "Доставка следующей брони по адресу {{time}}",
+            "Возврат предыдущего бронирования в {{time}}",
+          max_time: "Передача следующего бронирования в {{time}}",
           min_duration: "{{days}}d",
-          busy: "занятый",
-          no_deliveries_collection: "День не принимает доставку или самовывоз",
+          busy: "Занято",
+          no_deliveries_collection: "В этот день доставка и возврат недоступны",
           delivery_not_allowed:
-            "Доставка в указанный день невозможна.",
+            "Доставка в эту дату невозможна.",
           collection_not_allowed:
-            "Вернуть дату невозможно.",
+            "Возврат в эту дату невозможен.",
         },
         selector: {
-          select: "селекционер",
-          select_pickup_place: "Выберите место получения",
+          select: "Выбрать",
+          select_pickup_place: "Выберите место доставки",
           select_return_place: "Выберите место возврата",
           another_place: "Точный адрес",
           error_loading_data:
-            "Мы сожалеем. При загрузке данных произошла ошибка",
-          error_min_days: "К сожалению, минимальное количество дней не соответствует. Пожалуйста, выберите дополнительный день или попробуйте выбрать другое время возврата.",
+            "К сожалению, при загрузке данных произошла ошибка.",
+          error_min_days: "К сожалению, минимальное количество дней не соблюдено. Выберите еще один день или попробуйте выбрать другое время возврата.",
           validations: {
             pickupPlaceRequired: "Требуется место получения",
             dateFromRequired: "Требуется дата",
@@ -3871,57 +3910,61 @@ define("commonTranslations", [], function () {
             returnPlaceRequired: "Требуется место возврата",
             dateToRequired: "Требуется дата",
             timeToRequired: "Требуется время",
-            sameDayTimeToGreaterTimeFrom: "Должен быть позже срока доставки",
+            sameDayTimeToGreaterTimeFrom: "Должно быть позже времени доставки",
             acceptAge: "Вы должны подтвердить, что вам больше {{years}} лет",
             promotionCodeInvalid: "Промокод недействителен",
-            durationLimit: "Длительность не может превышать время открытия"
+            durationLimit: "Нельзя выбрать продолжительность, превышающую часы работы"
           },
         },
         chooseProduct: {
           loadShoppingCart: {
-            error: "Мы сожалеем. Произошла ошибка при поиске",
+            error: "К сожалению, при выполнении поиска произошла ошибка.",
           },
           selectProduct: {
             productNotSelected: "Пожалуйста, выберите автомобиль.",
-            error: "Мы сожалеем. При выборе автомобиля произошла ошибка",
+            error: "К сожалению, при выборе автомобиля произошла ошибка.",
           },
           selectUnits: "Выберите единицы",
-          units: "{{count}} Эдиница",
-          units_plural: "{{count}} Эдиницы",
+          units: "{{count}} единица",
+          units_plural: "{{count}} единицы",
           max_duration:
             "Максимальная продолжительность составляет {{duration}}",
           min_duration: "Минимальная продолжительность составляет {{duration}}",
         },
         chooseExtras: {
           loadShoppingCart: {
-            error: "Мы сожалеем. При загрузке данных произошла ошибка.",
+            error: "К сожалению, при загрузке информации произошла ошибка.",
           },
           selectExtra: {
-            error: "Мы сожалеем. При обновлении дополнений произошла ошибка.",
+            error: "К сожалению, при обновлении дополнения произошла ошибка.",
           },
           deleteExtra: {
-            error: "Мы сожалеем. При удалении дополнений произошла ошибка.",
+            error: "К сожалению, при удалении дополнения произошла ошибка.",
           },
         },
         complete: {
           loadShoppingCart: {
-            error: "Мы сожалеем. При загрузке данных произошла ошибка.",
+            error: "К сожалению, при загрузке информации произошла ошибка.",
           },
           selectExtra: {
-            error: "Мы сожалеем. При обновлении дополнений произошла ошибка",
+            error: "К сожалению, при обновлении дополнения произошла ошибка.",
           },
           deleteExtra: {
-            error: "Мы сожалеем. При удалении дополнений произошла ошибка.",
+            error: "К сожалению, при удалении дополнения произошла ошибка.",
           },
           promotionCode: {
-            error: "Мы сожалеем. При проверке промокода произошла ошибка.",
+            error: "К сожалению, при проверке промокода произошла ошибка.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Физическое лицо",
+              "company": "Компания"
+            },
             errors: "Пожалуйста, проверьте ошибки в форме бронирования.",
             total_payment: "Оплатить {{amount}}",
             payment_button: "Оплатить {{amount}}",
             booking_amount:
-              "Для подтверждения бронирования требуется оплатить <strong> {{amount}} </strong>.",
+              "Для подтверждения бронирования требуется платеж в размере <strong>{{amount}}</strong>.",
             select_country: "Выберите страну",
             validations: {
               fieldRequired: "Это поле обязательно к заполнению",
@@ -3944,7 +3987,7 @@ define("commonTranslations", [], function () {
               drivingLicenseNumberInvalidFormat: "Неверный номер водительского удостоверения",
               driverDateOfBirthRequired:
                 "Требуется указать дату рождения водителя.",
-              numberOfAdultsRequired: "Требуется номер в группе",
+              numberOfAdultsRequired: "Количество человек обязательно",
               conditionsReadRequired:
                 "Пожалуйста, подтвердите, что вы прочитали условия аренды",
               privacyPolicyRequired:
@@ -3954,21 +3997,21 @@ define("commonTranslations", [], function () {
             },
           },
           createReservation: {
-            error: "Мы сожалеем. При создании бронирования произошла ошибка.",
+            error: "К сожалению, при создании бронирования произошла ошибка.",
           },
         },
         summary: {
           loadReservation: {
-            error: "Мы сожалеем. При загрузке бронирования произошла ошибка.",
+            error: "К сожалению, при загрузке бронирования произошла ошибка.",
           },
         },
         myReservation: {
-          confirmDriverIsCustomer: "Вы уверены, что хотите внести изменения? Просмотрите форму после подтверждения. Это изменение может повлиять на значения некоторой информации.",
+          confirmDriverIsCustomer: "Вы уверены, что хотите внести изменение? После подтверждения проверьте форму. Это изменение может повлиять на значения некоторых данных.",
           select_country: "Выберите страну",
           select_nationality: "Выберите национальность",
           select_type_document: "Выберите тип документа",
           loadReservation: {
-            error: "Мы сожалеем. При загрузке бронирования произошла ошибка.",
+            error: "К сожалению, при загрузке бронирования произошла ошибка.",
           },
           pay: {
             total_payment: "Оплатить {{amount}}",
@@ -3976,9 +4019,9 @@ define("commonTranslations", [], function () {
             paymentMethodRequired: "Пожалуйста, выберите способ оплаты.",
             depositPaymentMethodRequired: "Пожалуйста, выберите способ оплаты.",
             booking_amount:
-              "Для подтверждения бронирования требуется оплатить <strong> {{amount}} </strong>.",
+              "Для подтверждения бронирования требуется платеж в размере <strong>{{amount}}</strong>.",
             pending_amount:
-              "Выплата ожидаемой суммы <strong> {{amount}} </strong> это вариант",
+              "Вы можете оплатить оставшуюся сумму <strong>{{amount}}</strong>",
           },
           deposit: {
             total_deposit: "Общий депозит: {{amount}}",
@@ -3986,7 +4029,7 @@ define("commonTranslations", [], function () {
           },
           updateReservation: {
             success: "Бронирование успешно обновлено",
-            error: "Мы сожалеем. При обновлении бронирования произошла ошибка",
+            error: "К сожалению, при обновлении бронирования произошла ошибка.",
           },
           validations: {
             privacyPolicyRequired: "Вы не отметили, что ознакомились с политикой конфиденциальности"
@@ -4011,34 +4054,34 @@ define("commonTranslations", [], function () {
           }          
         },
         selectorWizard: {
-          pickupPlace: "Пункт сбора",
-          dateFrom: "Дата сбора",
-          timeFrom: "Время сбора",
+          pickupPlace: "Пункт доставки",
+          dateFrom: "Дата доставки",
+          timeFrom: "Время доставки",
           returnPlace: "Пункт возврата",
-          dateTo: "Дата возвращения",
+          dateTo: "Дата возврата",
           timeTo: "Время возврата",
           age: "Возраст"
         },
         activities: {
           common: {
             errorLoadingData:
-              "Мы сожалеем. При загрузке информации произошла ошибка",
+              "К сожалению, при загрузке информации произошла ошибка.",
             errorUpdatingData:
-              "Мы сожалеем. При обновлении данных произошла ошибка",
+              "К сожалению, при обновлении информации произошла ошибка.",
             dataUpdateOk: "Данные успешно обновлены",
           },
           calendarWidget: {
             selectTickets: "Вы не выбрали ни одного билета",
             fullPlaces: "Полная вместимость",
             fewPlacesWarning: "Последние места",
-            fewNoPlacesWarning: "Последние ходы",
+            fewNoPlacesWarning: "Последние места",
           },
           multipleDates: {
             selectDate: "Пожалуйста, выберите дату",
           },
           checkout: {
             errorCreatingOrder:
-              "Мы сожалеем. При создании бронирования произошла ошибка",
+              "К сожалению, при создании заказа произошла ошибка.",
             errors: "Пожалуйста, проверьте ошибки в форме бронирования.",
             validations: {
               customerNameRequired: "Требуется имя клиента",
@@ -4063,9 +4106,9 @@ define("commonTranslations", [], function () {
             total_payment: "Оплатить {{amount}}",
             payment_button: "Оплатить {{amount}}",
             deposit_amount:
-              "Для подтверждения бронирования требуется оплатить <strong> {{amount}} </strong>.",
+              "Для подтверждения бронирования требуется платеж в размере <strong>{{amount}}</strong>.",
             pending_amount:
-              "Выплата ожидаемой суммы <strong> {{amount}} </strong> разрешена",
+              "Оплата оставшейся суммы <strong>{{amount}}</strong> разрешена",
             errors: "Пожалуйста, проверьте ошибки.",
             paymentMethodNotSelected: "Пожалуйста, выберите способ оплаты.",
           },
@@ -4078,8 +4121,8 @@ define("commonTranslations", [], function () {
           selectDropOffPlace: "Выберите место возврата",
           chooseVehicle: {
             vehicleFound:
-              "Найдено&nbsp;<strong>{{available}}</strong>&nbsp;доступных транспортных средства",
-            vehicleNotFound: "Мы сожалеем. Не найдены доступные автомобили",
+              "Найдено&nbsp;<strong>{{available}}</strong>&nbsp;доступных транспортных средств",
+            vehicleNotFound: "К сожалению, на эти даты не найдено доступных автомобилей.",
           },
         },
         planning: {
@@ -4092,7 +4135,7 @@ define("commonTranslations", [], function () {
         shiftPicker: {
           no_data_found: "Данные не найдены",
           generic_error: "Извините, произошла ошибка.",
-          turn_not_available: "Этот ход недоступен.",
+          turn_not_available: "Этот слот недоступен.",
           min_max_units_error: "Минимальное количество единиц превышает максимальное."
         }
       },
@@ -4507,6 +4550,10 @@ define("commonTranslations", [], function () {
               "Lamentamos. Ocorreu um erro ao verificar o código promocional.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Particular",
+              "company": "Empresa"
+            },
             errors: "Por favor, verifique os erros no formulário de reserva.",
             total_payment: "Pague {{amount}}",
             payment_button: "Pague {{amount}}",
@@ -5112,6 +5159,10 @@ define("commonTranslations", [], function () {
               "Przepraszamy. Wystąpił błąd podczas sprawdzania kodu promocyjnego.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Osoba prywatna",
+              "company": "Firma"
+            },
             errors: "Prosimy o sprawdzenie błędów w formularzu rezerwacji.",
             total_payment: "Zapłać {{amount}}",
             payment_button: "Zapłać {{amount}}",
@@ -5726,6 +5777,10 @@ define("commonTranslations", [], function () {
               "Onze excuses. Er is een fout opgetreden bij het controleren van de promotiecode.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Particulier",
+              "company": "Bedrijf"
+            },
             errors: "Controleer de fouten in het reserveringsformulier.",
             total_payment: "Betaal {{amount}}",
             payment_button: "Betaal {{amount}}",
@@ -6334,6 +6389,10 @@ define("commonTranslations", [], function () {
             error: "Pahoittelut. Tarjouskoodin tarkistamisessa tapahtui virhe.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Yksityishenkilö",
+              "company": "Yritys"
+            },
             errors: "Tarkista varauslomakkeen virheet.",
             total_payment: "Maksa {{amount}}",
             payment_button: "Maksa {{amount}}",
@@ -6927,6 +6986,10 @@ define("commonTranslations", [], function () {
             error: "Vabandust. Sooduskoodi kontrollimisel ilmnes viga.",
           },
           reservationForm: {
+            "customerType": {
+              "individual": "Eraisik",
+              "company": "Ettevõte"
+            },
             errors: "Palun kontrollige broneeringu vormis olevaid vigu.",
             total_payment: "Maksa {{amount}}",
             payment_button: "Maksa {{amount}}",

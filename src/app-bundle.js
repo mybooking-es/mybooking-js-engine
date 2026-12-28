@@ -63,6 +63,11 @@ require('./common/commonTranslations.js');
 require('./common/commonLoader.js');
 require('./common/commonUI.js');
 require('./common/commonPromotionCode.js');
+require('./common/commonIdentityControls.js');
+require('./common/commonContactControls.js');
+require('./common/commonFormValidation.js');
+require('./common/commonAddressControls.js');
+require('./common/commonDateControls.js');
 
 
 // == Agent code extraction

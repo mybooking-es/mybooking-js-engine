@@ -13,7 +13,9 @@ require([
   'commonUI',
   'i18next',
   'ysdtemplate',
-  'YSDDateControl',
+  'commonDateControls',
+  'commonAddressControls',
+  'commonFormValidation',
   'jquery.i18next',
   'jquery.validate',
   'jquery.ui',
@@ -31,7 +33,9 @@ require([
   commonUI,
   i18next,
   tmpl,
-  DateControl,
+  commonDateControls,
+  commonAddressControls,
+  commonFormValidation,
 ) {
   const model = {
     // THE MODEL
@@ -312,7 +316,6 @@ require([
       );
 
       model.configuration = commonSettings.data;
-      model.configuration.sesHospedajes = true; // TODO remove
 
       this.setupForm();
       this.setupEvents();
@@ -337,63 +340,9 @@ require([
      * Load selects options
      */
     formatCountries: function () {
-      // Load countries
-      let countries = i18next.t('common.countries', { returnObjects: true });
-
-      let countriesArray = [];
-      if (countries instanceof Object) {
-        const countryCodes = Object.keys(countries);
-        countriesArray = countryCodes.map(function (value) {
-          return { id: value, text: countries[value], description: countries[value] };
-        });
-        countriesArray.unshift({ id: '', text: '' });
-      }
-
-      if (commonServices.jsUseSelect2) {
-        // Configure address country
-        const selectors = [
-          'select[name=address\\[country\\]]',
-          'select[name=origin_country]',
-          'select[name=driving_license_country]',
-        ];
-        let $countrySelector = null;
-        for (let idx = 0; idx < selectors.length; idx++) {
-          console.log('countries', selectors[idx]);
-          $countrySelector = $(selectors[idx]);
-          if ($countrySelector.length > 0) {
-            $countrySelector.select2({
-              width: '100%',
-              theme: 'bootstrap4',
-              data: countriesArray,
-              placeholder: i18next.t('common.selectOption'),
-            });
-          }
-        }
-      } else {
-        // Setup country selector
-        const selectors = [
-          'address[country]',
-          'origin_country',
-          'driving_license_country',
-        ];
-        for (let idx = 0; idx < selectors.length; idx++) {
-          // Load the contries
-          const elements = document.getElementsByName(selectors[idx]);
-          if (elements.length > 0) {
-            const countriesDataSource = new MemoryDataSource(countriesArray);
-            const countryModel = '';
-            for (let j = 0; j < elements.length; j++) {
-              new SelectSelector(
-                selectors[idx],
-                countriesDataSource,
-                countryModel,
-                true,
-                i18next.t('myReservation.select_country'),
-              );
-            }
-          }
-        }
-      }
+      commonAddressControls.initCountrySelector($('select[name=address\\[country\\]]'), null, {});
+      commonAddressControls.initCountrySelector($('select[name=origin_country]'), null, {});
+      commonAddressControls.initCountrySelector($('select[name=driving_license_country]'), null, {});
     },
 
     /*
@@ -565,25 +514,13 @@ require([
      * Setup date controls in form
      */
     setupDateControls: function () {
-      const controls = $('.js-date-select-control');
-
-      controls.each((index, element) => {
-        const day = $(element).find('[name$="_day"]');
-        const month = $(element).find('[name$="_month"]');
-        const year = $(element).find('[name$="_year"]');
-        const hiddenControl = $(element).find('[type="hidden"]');
-
-        const direction = $(element).attr('data-date-select-control-direction');
-        // If date is in the past revert
-        const dateControl = new DateControl(
-          day[0],
-          month[0],
-          year[0],
-          hiddenControl[0],
-          commonSettings.language(model.requestLanguage),
-          undefined,
-          direction,
-        );
+      commonDateControls.setup({
+        root: $('form[name=new_customer_form]'),
+        locale: commonSettings.language(model.requestLanguage),
+        legacyDirections: {
+          document_id_expiration_date: 'future',
+          driving_license_expiration_date: 'future'
+        }
       });
     },
 
@@ -611,18 +548,21 @@ require([
      * Setup selects controls in form
      */
     setupSelectControls: function () {
-      if (model.configuration.sesHospedajes) {
-        // Setup state code and city code controls
-        const $driverAddressStateCode = $('select[name=address\\[state_code\\]]');
-        const $driverAddressCityCode = $('select[name=address\\[city_code\\]]');
-        this.setupAddressStateCodeControl($driverAddressStateCode);
-        $driverAddressStateCode.next('.select2-container').hide();
-        this.setupAddressCityCodeControl($driverAddressCityCode, $driverAddressStateCode);
-        $driverAddressCityCode.next('.select2-container').hide();
-        this.setupAddressStateControlEvents($driverAddressStateCode, $driverAddressCityCode);
-        // Setup the customer/driver address country events
-        this.setupAddressCountryEvents($('select[name=address\\[country\\]]'));
-      }
+
+      // Address SES descriptor
+      commonAddressControls.initAddressDescriptor({
+        enabled: !!model.configuration.sesHospedajes,
+        requestLanguage: model.requestLanguage,
+        countrySelector: 'select[name=address\\[country\\]]',
+        countryValue: null,
+        stateTextSelector: '[name="address[state]"]',
+        stateCodeSelector: 'select[name=address\\[state_code\\]]',
+        cityTextSelector: '[name="address[city]"]',
+        cityCodeSelector: 'select[name=address\\[city_code\\]]',
+        stateRequired: model.required_fields.includes('address[state]'),
+        cityRequired: model.required_fields.includes('address[city]'),
+        locked: false
+      });
 
       // Load countries and set value if exists
       this.formatCountries();
@@ -632,145 +572,6 @@ require([
       model.loadDocumentTypes();
       // Load license types and set value if exists
       model.loadLicenseTypes();
-    },
-
-    /**
-     * Setup customer/driver address country events
-     */
-    setupAddressCountryEvents: function ($countrySelector) {
-      if (commonServices.jsUseSelect2) {
-        $countrySelector.off('select2:select');
-        $countrySelector.on('select2:select', function (e) {
-          const country = $(this).val();
-          const stateSelectorName = $(this).attr('data-state-selector-name');
-          const stateInputName = $(this).attr('data-state-input-name');
-          const citySelectorName = $(this).attr('data-city-selector-name');
-          const cityInputName = $(this).attr('data-city-input-name');
-          controller.onChangeCountry(country, stateSelectorName, stateInputName, citySelectorName, cityInputName);
-        });
-      } else {
-        $countrySelector.off('change');
-        $countrySelector.on('change', function (e) {
-          const country = $(this).val(); //e.params.data.id;
-          const stateSelectorName = $(this).attr('data-state-selector-name');
-          const stateInputName = $(this).attr('data-state-input-name');
-          const citySelectorName = $(this).attr('data-city-selector-name');
-          const cityInputName = $(this).attr('data-city-input-name');
-          controller.onChangeCountry(country, stateSelectorName, stateInputName, citySelectorName, cityInputName);
-        });
-      }
-    },
-
-    /**
-     * Setup address state code events
-     */
-    setupAddressStateControlEvents: function ($selector, $citiesSelector) {
-      $($selector).off('select2:select');
-      $($selector).on('select2:select', function (e) {
-        const stateCode = e.params.data.id;
-        // Clear city value
-        $($citiesSelector).val(undefined).trigger('change');
-
-        if (stateCode && stateCode !== '') {
-          $($citiesSelector).removeAttr('disabled');
-        } else {
-          $($citiesSelector).attr('disabled', 'disabled');
-        }
-      });
-    },
-
-    /**
-     * Setup address state code
-     */
-    setupAddressStateCodeControl: function ($selector) {
-      console.log('setupAddressStateCodeControl', $selector);
-
-      // Build the URL to retrieve the states
-      let url = commonServices.URL_PREFIX + '/api/booking/frontend/states';
-      const urlParams = [];
-      if (this.requestLanguage != null) {
-        urlParams.push('lang=' + model.requestLanguage);
-      }
-      if (commonServices.apiKey && commonServices.apiKey != '') {
-        urlParams.push('api_key=' + commonServices.apiKey);
-      }
-      if (urlParams.length > 0) {
-        url += '?';
-        url += urlParams.join('&');
-      }
-
-      // Create the select2 control
-      $selector.select2({
-        width: '100%',
-        allowClear: true,
-        placeholder: i18next.t('common.selectOption'),
-        ajax: {
-          url: url,
-          processResults: function (data) {
-            var transformedData = [];
-            for (var idx = 0; idx < data.length; idx++) {
-              var element = {
-                text: data[idx].literal,
-                id: data[idx].code,
-              };
-              transformedData.push(element);
-            }
-            return { results: transformedData };
-          },
-        },
-      });
-    },
-
-    /**
-     * Setup address city code
-     */
-    setupAddressCityCodeControl: function ($selector, $stateSelector) {
-      console.log('setupAddressCityCodeControl', $selector);
-
-      // Build the URL to retrieve the states
-      let url = commonServices.URL_PREFIX + '/api/booking/frontend/cities';
-      const urlParams = [];
-      if (this.requestLanguage != null) {
-        urlParams.push('lang=' + model.requestLanguage);
-      }
-      if (commonServices.apiKey && commonServices.apiKey != '') {
-        urlParams.push('api_key=' + commonServices.apiKey);
-      }
-      if (urlParams.length > 0) {
-        url += '?';
-        url += urlParams.join('&');
-      }
-
-      // Create the select2 control
-      $selector.select2({
-        width: '100%',
-        allowClear: true,
-        placeholder: i18next.t('common.selectOption'),
-        ajax: {
-          url: () => {
-            let theUrl;
-            const state_code = $stateSelector.val();
-            if (urlParams.length > 0) {
-              theUrl = `${url}&state_code=${state_code}`;
-            } else {
-              theUrl = `${url}?state_code=${state_code}`;
-            }
-            console.log('theUrl', theUrl);
-            return theUrl;
-          },
-          processResults: function (data) {
-            var transformedData = [];
-            for (var idx = 0; idx < data.length; idx++) {
-              var element = {
-                text: data[idx].name,
-                id: data[idx].cmun5d,
-              };
-              transformedData.push(element);
-            }
-            return { results: transformedData };
-          },
-        },
-      });
     },
 
     /**
@@ -789,20 +590,6 @@ require([
       $.extend($.validator.messages, {
         required: i18next.t('complete.reservationForm.validations.fieldRequired'),
       });
-
-      // Date patter
-      $.validator.addMethod(
-        'date_pattern',
-        function (value, element) {
-          // Check the regular expression only if it is not empty
-          if (value === '') {
-            return true;
-          }
-          const regex = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
-          return regex.test(value);
-        },
-        'Date format is YYYY-MM-DD.',
-      );
 
       $('form[name=new_customer_form]').unbind('validate');
       $('form[name=new_customer_form]').validate(
@@ -830,10 +617,6 @@ require([
                 required: () => $('[name="customer_phone"]').is(':visible') && $('[name="customer_phone"]').prop('required'),
                 minlength: 9
               },
-              'date_of_birth': {
-                required: (element) => view.validateDateIsRequired(element),
-                date_pattern: true,
-              },
               'nacionality': {
                 required: () => $('[name="nacionality"]').is(':visible') && $('[name="nacionality"]').prop('required'),
               },
@@ -852,15 +635,7 @@ require([
                 required: () => $('[name="document_id"]').is(':visible') && $('[name="document_id"]').prop('required'),             
               },
               'origin_country': {
-                required: () => $('[name="origin_country"]').is(':visible') && $('[name="origin_country"]').prop('required'),
-              },
-              'document_id_date': {
-                required: (element) => view.validateDateIsRequired(element),
-                date_pattern: true,
-              },
-              'document_id_expiration_date': {
-                required: (element) => view.validateDateIsRequired(element),
-                date_pattern: true,
+                required: commonFormValidation.buildSelectorRequiredFn('select[name=origin_country]'),
               },
               'driving_license_type_id': {
                 required: () => $('[name="driving_license_type_id"]').is(':visible') && $('[name="driving_license_type_id"]').prop('required'),
@@ -869,15 +644,7 @@ require([
                 required: () => $('[name="driving_license_number"]').is(':visible') && $('[name="driving_license_number"]').prop('required'),
               },
               'driving_license_country': {
-                required: () => $('[name="driving_license_country"]').is(':visible') && $('[name="driving_license_country"]').prop('required'),
-              },
-              'driving_license_date': {
-                required: (element) => view.validateDateIsRequired(element),
-                date_pattern: true,
-              },
-              'driving_license_expiration_date': {
-                required: (element) => view.validateDateIsRequired(element),
-                date_pattern: true,
+                required: commonFormValidation.buildSelectorRequiredFn('select[name=driving_license_country]'),
               },
               'address[street]': {
                 required: () => $('[name="address\\[street\\]"]').is(':visible') && $('[name="address\\[street\\]"]').prop('required'),
@@ -892,16 +659,16 @@ require([
                 required: () => $('[name="address\\[city\\]"]').is(':visible') && model.required_fields.includes('address[city]'),
               },
               'address[city_code]': {
-                required: () => $('[name="address\\[city_code\\]"]').is(':visible') && model.required_fields.includes('address[city]'),
+                required: commonFormValidation.buildSelectorRequiredFn('select[name=address\\[city_code\\]]'),
               },
               'address[state]': {
                 required: () => $('[name="address\\[state\\]"]').is(':visible') && model.required_fields.includes('address[state]'),
               },
               'address[state_code]': {
-                required: () => $('[name="address\\[state_code\\]"]').is(':visible') && model.required_fields.includes('address[state]'),
+                required: commonFormValidation.buildSelectorRequiredFn('select[name=address\\[state_code\\]]'),
               },
               'address[country]': {
-                required: () => $('[name="address\\[country\\]"]').is(':visible') && $('[name="address\\[country\\]"]').prop('required'),
+                required: commonFormValidation.buildSelectorRequiredFn('select[name=address\\[country\\]]'),
               },
               'address[zip]': {
                 required: () => $('[name="address\\[zip\\]"]').is(':visible') && $('[name="address\\[zip\\]"]').prop('required'),
@@ -923,10 +690,6 @@ require([
                 required: i18next.t('complete.reservationForm.validations.fieldRequired'),
                 minlength: i18next.t('complete.reservationForm.validations.customerPhoneNumberMinLength')
               },
-              'date_of_birth': {
-                required: i18next.t('complete.reservationForm.validations.fieldRequired'),
-                date_pattern: i18next.t('complete.reservationForm.validations.datePatternInvalid'),
-              },
               'nacionality': {
                 required: i18next.t('complete.reservationForm.validations.fieldRequired')
               },
@@ -940,14 +703,6 @@ require([
               'origin_country': {
                 required: i18next.t('complete.reservationForm.validations.fieldRequired')
               },
-              'document_id_date': {
-                required: i18next.t('complete.reservationForm.validations.fieldRequired'),
-                date_pattern: i18next.t('complete.reservationForm.validations.datePatternInvalid'),
-              },
-              'document_id_expiration_date': {
-                rrequired: i18next.t('complete.reservationForm.validations.fieldRequired'),
-                date_pattern: i18next.t('complete.reservationForm.validations.datePatternInvalid'),
-              },
               'driving_license_type_id': {
                 required: i18next.t('complete.reservationForm.validations.fieldRequired')
               },
@@ -956,14 +711,6 @@ require([
               },
               'driving_license_country': {
                 required: i18next.t('complete.reservationForm.validations.fieldRequired')
-              },
-              'driving_license_date': {
-                required: i18next.t('complete.reservationForm.validations.fieldRequired'),
-                date_pattern: i18next.t('complete.reservationForm.validations.datePatternInvalid'),
-              },
-              'driving_license_expiration_date': {
-                required: i18next.t('complete.reservationForm.validations.fieldRequired'),
-                date_pattern: i18next.t('complete.reservationForm.validations.datePatternInvalid'),
               },
               'address\\[street\\]': {
                 required: i18next.t('complete.reservationForm.validations.fieldRequired')
@@ -995,7 +742,9 @@ require([
             },
 
             errorPlacement: function(error, element) {
-              if (element.attr('name') === 'document_id_type_id')  {
+              if (commonDateControls.placeError(error, element)) {
+                // handled: canonical date error after visible date composite
+              } else if (element.attr('name') === 'document_id_type_id')  {
                 if (commonServices.jsUseSelect2) {
                   error.insertAfter('form[name=new_customer_form] select[name=document_id_type_id] + span.select2-container');
                 }
@@ -1024,6 +773,11 @@ require([
           }
       );
 
+      commonDateControls.applyValidationRules(
+        $('form[name=new_customer_form]'),
+        i18next.t('complete.reservationForm.validations.datePatternInvalid')
+      );
+
       if (model.configuration.sesHospedajes) {
         // Apply the validation rules for the document
         $('input[name=document_id]').rules('add', {
@@ -1034,35 +788,6 @@ require([
       }
 
       commonLoader.hide();
-    },
-
-    /**
-     * Validate that a date is required
-     * @param {*} element
-     * @returns
-     */
-    validateDateIsRequired: function (element) {
-      // Get the field name
-      const fieldName = $(element).attr('name');
-
-      // Check if the date is required, if not return true because do not need validate the value
-      if (!$(element).prop('required')) {
-        return false;
-      }
-
-      // Get the others fields
-      const dayField = $('[name="' + fieldName + '_day"]');
-      const monthField = $('[name="' + fieldName + '_month"]');
-      const yearField = $('[name="' + fieldName + '_year"]');
-
-      // Check if any field is visible
-      const anyFieldsIsVisible = dayField.is(':visible') || monthField.is(':visible') || yearField.is(':visible');
-      // If no field is visible, return true because do not need validate the value
-      if (!anyFieldsIsVisible) {
-        return false;
-      }
-
-      return true;
     },
 
     /**
