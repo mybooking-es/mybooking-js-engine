@@ -460,9 +460,29 @@ require(['jquery',
     },
 
     getReservationFormData: function() {
-      var reservation = $('form[name=reservation_form]').formParams(false);
+      var $form = $('form[name=reservation_form]');
+      var reservation = $form.formParams(false);
       if (reservation.create_customer_account !== 'true') {
         delete reservation.account_password;
+      }
+
+      if (reservation.country === 'ES') {
+        var $customerAddress = $form.find('.js-mb-ses-address[data-mb-address-scope="customer"]');
+        var stateCode = $customerAddress.find('.js-mb-ses-state-code:enabled').val();
+        var cityCode = $customerAddress.find('.js-mb-ses-city-code:enabled').val();
+        if (stateCode) {
+          reservation.customer_address_state_code = stateCode;
+        }
+        if (stateCode && cityCode) {
+          reservation.customer_address_city_code = cityCode;
+        }
+      }
+
+      // These fields describe a separate driver when the checkout asks for their identity.
+      if (reservation.driver_is_customer === undefined &&
+          $form.find('[name="driver_name"]:visible:enabled, [name="driver_surname"]:visible:enabled')
+            .filter(function() { return this.value.trim() !== ''; }).length) {
+        reservation.driver_is_customer = false;
       }
       return reservation;
     },
